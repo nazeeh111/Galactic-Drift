@@ -65,6 +65,16 @@ def nuisance(t, star, window=None, mission=None, direction=None, kind=None,
     if direction is not None:
         if window is None: raise ValueError("direction requires a window basis")
         w=onehot(window)
-        cols.extend([w*q[:,None] for q in np.asarray(direction).T])
+        # An invertible rotation of centered Cartesian directions improves
+        # conditioning in a narrow cone. Keep all three projected axes.
+        vectors=np.asarray(direction)
+        # Use a fixed rotation in the Kepler field so train/test gauges agree.
+        a,b=np.deg2rad([293.,44.])
+        rot=np.array([[-np.sin(a),np.cos(a),0.],
+                      [-np.sin(b)*np.cos(a),-np.sin(b)*np.sin(a),np.cos(b)],
+                      [np.cos(b)*np.cos(a),np.cos(b)*np.sin(a),np.sin(b)]])
+        tangent=vectors@rot.T
+        tangent[:,2]-=1.
+        cols.extend([w*q[:,None] for q in tangent.T])
     if extra is not None: cols.append(extra)
     return np.column_stack(cols)
