@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import sys
+import subprocess
 import urllib.request
 import numpy as np
 
@@ -23,11 +24,16 @@ ICRS_TO_GAL=np.array([[-.0548755604,-.8734370902,-.4838350155],
  [.4941094279,-.44482963,.7469822445],[-.867666149,-.1980763734,.4559837762]])
 
 
-def download(label):
+def download(label,via_gh=False):
     path,digest=INPUTS[label]
     cache=WORK/digest
     if cache.exists():
         data=cache.read_bytes()
+    elif via_gh:
+        # File bodies only. Match the pinned Git blob before using the bytes.
+        owner,repo=path.split('/')[:2]
+        api=f'repos/{owner}/{repo}/git/blobs/{digest}'
+        data=subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',api],timeout=300)
     else:
         with urllib.request.urlopen('https://raw.githubusercontent.com/'+path,timeout=150) as r:
             data=r.read()
@@ -91,15 +97,16 @@ def write(path,rows):
         w.writerows(rows)
 
 
-def fetch():
+def fetch(via_gh=False):
     WORK.mkdir(exist_ok=True)
-    data=crossmatch(*(download(label) for label in 'ktg'))
+    data=crossmatch(*(download(label,via_gh) for label in 'ktg'))
     if data!=CAT.read_text():
         (WORK/'rebuilt.csv').write_text(data)
         raise ValueError("catalog mismatch, see work/rebuilt.csv")
-    (WORK/'kepler34.csv').write_text(pilot_window(download("lc")))
+    (WORK/'kepler34.csv').write_text(pilot_window(download("lc",via_gh)))
 
 
 if __name__=='__main__':
     if sys.argv[1:]==['fetch']: fetch()
-    else: sys.exit('usage: python src/catalog.py fetch')
+    elif sys.argv[1:]==['fetch','--github']: fetch(via_gh=True)
+    else: sys.exit('usage: python src/catalog.py fetch [--github]')

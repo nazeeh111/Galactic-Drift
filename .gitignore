@@ -10,3 +10,6 @@ __pycache__/
 *.aux
 *.log
 *.out
+paper/main.pdf
+paper/main.xdv
+paper/main.synctex.gz

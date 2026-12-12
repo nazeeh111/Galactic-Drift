@@ -1,4 +1,6 @@
 PYTHON ?= python3
+GITHUB ?=
+ERFA ?= work/libdrifttime.dylib
 export VECLIB_MAXIMUM_THREADS = 1
 export OPENBLAS_NUM_THREADS = 1
 export MKL_NUM_THREADS = 1
@@ -31,12 +33,21 @@ results:
 	"$(PYTHON)" src/schedule.py
 	"$(PYTHON)" src/realization.py
 	"$(PYTHON)" src/budget.py
+	"$(PYTHON)" src/cycles.py
+	"$(PYTHON)" src/companion.py
+	"$(PYTHON)" src/go17505.py summarize
+	"$(PYTHON)" src/go_effect.py
+	"$(PYTHON)" src/hst_sampling.py
+	"$(PYTHON)" src/population.py
 
 fetch:
-	"$(PYTHON)" src/catalog.py fetch
+	"$(PYTHON)" src/catalog.py fetch $(GITHUB)
 	"$(PYTHON)" src/auxiliary.py
 	"$(PYTHON)" src/photometry.py --fetch
 	"$(PYTHON)" src/windemuth.py --fetch
+	"$(PYTHON)" src/kepler_screen.py --fetch
+	"$(PYTHON)" src/go17505.py fetch
+	"$(PYTHON)" src/hst_inventory.py --fetch
 
 JOBS ?= 2
 reduce:
@@ -51,6 +62,11 @@ reduce:
 	"$(PYTHON)" src/reduce.py corr --jobs $(JOBS)
 	"$(PYTHON)" src/explore.py --corr
 	"$(PYTHON)" src/explore.py
+	"$(PYTHON)" src/go17505.py measure
+	"$(PYTHON)" src/go17505.py summarize
+	"$(PYTHON)" src/go_effect.py --identify
+	"$(PYTHON)" src/hst_sampling.py --train
+	"$(PYTHON)" src/targeting.py
 
 figures:
 	"$(PYTHON)" src/figures.py

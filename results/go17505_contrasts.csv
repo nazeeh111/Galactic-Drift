@@ -1,0 +1,5 @@
+model,contrasts,rank,unit_snr,formal_se
+absolute,4,0,0.002004963704435263,498.76214606172607
+single_offset,4,1,0.0009799476358385735,1020.4626894622456
+offset_and_dipole,4,4,0.0,alias
+visit_offsets,4,4,0.0,alias
