@@ -28,6 +28,12 @@ The [locked study](PROTOCOL.md) has 14 catalog candidates. The later image and t
 
 [Single-system estimates](results/single.csv) use the acceleration unit above. In [joint estimates](results/fits.csv), unit scale means the specified field. In [the direct distance regression](results/distance_slopes.csv) the coefficient is acceleration units per kpc. [Summary](results/summary.json) distinguishes formal, residual-rescaled and pair-deletion uncertainty. None gives a calibrated confidence limit.
 
+## Correlations and prediction
+
+* [Season scores](results/temporal_covariance.csv) use the original test seasons again, with Gaussian covariance amplitudes estimated from the early means. The models were chosen after disclosure. `white_factor` multiplies the quoted standard errors, `curvature_s` is an intrinsic dispersion in seconds of delay after a decade, and `common_s` and `opposite_s` set the common and opposite timing scatter in seconds. Zero denotes an excluded term. An amplitude of 0.0001 s is at the lower search boundary.
+* [Pair tests](results/pair_predictions.csv) omit all TESS observations of one pair at a time. The `free` specification adds arbitrary source quadratics. This eliminates any field estimate. [Correlated pair tests](results/temporal_pairs.csv) also omit that pair’s TESS data in variance fitting. A rank of zero gives no test. These folds share targets. Nominal tail probabilities condition on the resulting errors and can underflow to zero.
+* [Schedule sensitivity](results/temporal_schedule.csv) and [the full search](results/temporal_schedule_search.csv) propagate each stated covariance to future visits with one second of new, independent measurement noise. Clock and sky parameters are shared within each campaign. The same [nonoverlapping slots](results/nonoverlap.csv) are used at equal total hours.
+
 ## Additional observed times
 
 | Product | Scope and interpretation |
@@ -35,6 +41,7 @@ The [locked study](PROTOCOL.md) has 14 catalog candidates. The later image and t
 | [Pilot](data/observations/kepler34.csv) and [controls](data/observations/controls.csv) | Kepler-34 and KIC 6131659. Published-date comparisons can share the original observations |
 | [Proposal example](data/observations/proposal_target.csv) | Kepler primaries of KIC 4144236. The HST experiment for that specific target is a forecast |
 | [Other reductions](data/exploratory/) | Timing and aperture sensitivity tests after the original reveal. The local timing experiment has its own [losses](data/exploratory/local_losses.csv) |
+| [Missing-light dates](data/exploratory/moment_dates.csv) | Third estimator C on the real observations. `c_s` and `sc_s` are the residual and formal uncertainty in seconds, `area_s` is the time integral of the tapered flux deficit and `bjd_c` is a full barycentric date. [Exclusions](data/exploratory/moment_losses.csv) count losses after the local timing cuts |
 | [GO-17505 Kepler](data/observations/go17505_kepler.csv) | Historical primaries and secondaries of the four targets actually observed by HST |
 | [HST scans](data/observations/hst_photometry.csv) and [read differences](data/observations/hst_differences.csv) | Measured detector rates in electrons per second and integrated counts in electrons. HST detector table dates use BJD TDB minus 2451545 |
 | [HST times](results/hst_midpoints.csv) and [disk fits](results/hst_disks.csv) | One HST primary per target with alternative fits. A denotes an optical shape, B a free even infrared shape here. Inspect the flags and orbit-deletion scales |

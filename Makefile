@@ -59,6 +59,10 @@ results:
 	"$(PYTHON)" src/forward_audit.py
 	"$(PYTHON)" src/reflection_response.py
 	"$(PYTHON)" src/moment.py
+	"$(PYTHON)" src/past_pairs.py
+	"$(PYTHON)" src/correlated.py
+	"$(PYTHON)" src/correlated.py --pairs
+	"$(PYTHON)" src/temporal_calendar.py
 
 fetch:
 	"$(PYTHON)" src/catalog.py fetch $(GITHUB)
