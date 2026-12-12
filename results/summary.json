@@ -1,0 +1,18 @@
+{
+  "scale": 39040.805274534636,
+  "white_se": 1062.3390836305337,
+  "residual_scaled_se": 5159.838372829157,
+  "jackknife_sd": 32030.699325539634,
+  "empirical_scale": 32030.699325539634,
+  "implied_A0_per_kpc": -10917.971607772135,
+  "white_A0_per_kpc": 334.0778240137234,
+  "unit_response": 1.0000000000000355,
+  "max_abs_nuisance_weight": 1.333688715021708e-11,
+  "distance_shuffle_ge": 41,
+  "permutations": 128,
+  "response_sd": 0.03507501808349988,
+  "shk_scale_sd": 0.05426573521417087,
+  "shk_distance_only_scale_sd": 0.05414657762865114,
+  "joint_scale_at_unit_sd": 0.02711650799021274,
+  "empirical_A0_per_kpc": 1640.3966948030845
+}

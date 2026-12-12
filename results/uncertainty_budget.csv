@@ -1,0 +1,39 @@
+group,source,model_units,meaning
+conditional_independent,propagated_event,853.1698920145305,standard deviation through the fixed weights
+conditional_independent,within_window_excess,485.10353602388903,standard deviation through the fixed weights
+conditional_independent,one_second_floor,406.62024458454533,standard deviation through the fixed weights
+formal,combined,1062.3390836305337,quadrature sum of conditional_independent only
+forecast,pre_reveal,413.7562811414007,different calendar and noise assumptions
+diagnostic,scaled,5159.838372829157,formal times sqrt(reduced chi square)
+diagnostic,pair_jackknife,32030.699325539634,seven deletions rescaled by sqrt(6)
+astrometry,response_sd,0.03507501808349988,conditional Monte Carlo standard deviation
+astrometry,shk_scale_sd,0.05426573521417087,conditional Monte Carlo standard deviation
+astrometry,joint_scale_at_unit_sd,0.02711650799021274,conditional Monte Carlo standard deviation
+shift_from_baseline,B,-2556.842876881892,signed change of fitted scale
+shift_from_baseline,no_shk,0.6015058382618008,signed change of fitted scale
+shift_from_baseline,DR2,-1035.7230171775736,signed change of fitted scale
+shift_from_baseline,offset_plus,-2048.4982040324176,signed change of fitted scale
+shift_from_baseline,offset_minus,2079.585733588159,signed change of fitted scale
+shift_from_baseline,primary,799.0927419838918,signed change of fitted scale
+shift_from_baseline,secondary,-10358.48976915792,signed change of fitted scale
+shift_from_baseline,matched_sky,-63313.46344928176,signed change of fitted scale
+shift_from_baseline,omit_pair_2,-32185.514125670503,signed change of fitted scale
+shift_from_baseline,wider_3335816,-42193.56756870913,exploratory change of accepted sample
+shift_from_baseline,exclude_pairs_1_2_5,-30204.160345377695,exploratory change of accepted sample
+shift_from_baseline,all_accepted_bins,-34769.47577804649,exploratory change of accepted sample
+clock_test,constant,-2.4435564682789845e-11,response to specified synthetic timing error
+clock_test,mission_step,-4.158184907510076e-11,response to specified synthetic timing error
+clock_test,mission_ramp,-7.302674021048006e-10,response to specified synthetic timing error
+clock_test,sky_block,-7.65609797781508e-13,response to specified synthetic timing error
+clock_test,TESS_minus_2,2.190425618664449e-11,response to specified synthetic timing error
+clock_test,one_second_2012,-55.28725832271442,response to specified synthetic timing error
+clock_test,annual_unpropagated,-0.09966316852871823,response to specified synthetic timing error
+clock_test,provider_offset,-6.3584693066331965e-12,response to specified synthetic timing error
+clock_test,unmodelled_bend,-0.0028267894498665846,response to specified synthetic timing error
+stress_q95,known,2042.857469144253,95th percentile absolute error under assumed null
+stress_q95,resampled,5199.916920079014,95th percentile absolute error under assumed null
+stress_q95,floor,2189.266021175193,95th percentile absolute error under assumed null
+stress_q95,floor_shared,2189.26602117513,95th percentile absolute error under assumed null
+stress_q95,floor_orbits,26246.404424333174,95th percentile absolute error under assumed null
+unbounded,intrinsic,inf,unrestricted source quadratics give zero information
+unbounded,individual_sightline_clock,inf,one free correction per source and time gives zero information
