@@ -101,3 +101,36 @@ With all 28 public field light curves in `work/photometry/`, run the longer chec
 The Windemuth and KEBC selection tests save canonical digest files for scientific validation across query dates. The Kelvin and magnitude metadata in the four-target sample are used only for identification. The third-party catalog corrected time convention is an assumption. A changed file served from the same URL should not be used in an exact replay.
 
 Use `python src/stellar_audit.py` with the Gaia and two external catalogs for the external flags, or pass `--offline` to reproduce the exclusion comparisons from those flags. The audit names any overlap with a confirmed planet host in the input table. It does not independently certify the other sources. The [prospective pair search](src/targeting.py) holds the old field data fixed and tests recruitment for new schedules. A row with `veto_KOI12=1` is a catalog coincidence rejected by external identification.
+
+## Checks using the proposal figures
+
+The offline step `python src/forecast_figures.py` recomputes the moments of the released binned measurement. No original figures are redistributed. For a direct readout, use the published version 1 source archive and `work/wind.tsv` from the Windemuth step. The optional readout environment also needs pypdf 6.21.4 and Pillow 13.0.0. The script checks the three archive members and reads the numerical vector and raster information only. It does not compile third-party TeX or extract other files.
+
+```sh
+python src/forecast_figures.py --fetch
+python src/forecast_figures.py --extract
+```
+
+The second command works with the public download cached as `work/proposal.tar.gz`. The exact equal-width-bin calculation and pixel conventions are documented in the code. The 20 heights in each of four readouts are digitized measurements of the same figure. They are not posterior draws. Scope the comparison to the original arXiv version.
+
+## Recompute the TESS check of the four Hubble targets
+
+The [supplemental lock](https://github.com/nazeeh111/Galactic-Drift/commit/981f3ba40a549ced8c80cf0b1fd6489871d71caa) covers 1,115 primary and secondary predictions across the four systems. The original timings and historical templates must be retained when comparing new photometry. All 38 FITS identifiers and source URLs are in [the cutout inventory](data/followup/ffi_products.csv). The source files are large, and the MAST service may regenerate creation headers. The script checks the product selection and scientific tables before accepting a different byte representation.
+
+```sh
+python src/tess_reference.py
+python src/ffi_cut.py --fetch
+python src/ffi_cut.py --extract --erfa work/libdrifttime.dylib
+python src/ffi_timing.py --train
+python src/ffi_interpret.py
+```
+
+* The supplied binary library name is an example. Build ERFA as for Hubble above. For a manual acquisition, use the public URL in the inventory once per KIC, or fill the coordinates and 11 by 11 pixel dimensions in TESScut and select all sectors. Save each returned ZIP as `work/ffi/KIC.zip` with the actual numeric KIC. Save the five TDB vector tables from the URLs in [the orbit checks](results/ffi_orbit.csv) as `work/ffi/jpl14.txt`, `jpl40.txt`, `jpl54.txt`, `jpl74.txt` and `jpl81.txt`. The reader accepts complete output or just the geometric vector records delimited by the Horizons markers.
+* The 34 usable target–sector files exclude four pointings outside the science footprint of the comparison aperture. One had only the first row of the cutout, the others had finite collateral pixels. The 94-row [opportunity index](data/observations/ffi_index.csv) preserves excluded footprints and gaps. The derived [window samples](data/observations/ffi_samples.csv) give the FFI identifier, delivered and recomputed barycentric times relative to BJD 2457000, total adjustment and satellite term in seconds, and background and aperture rates. Missing uncertainty estimates use the local baseline scatter. The calibration change is a deterministic direction correction and is separate from an unknown instrument clock.
+* `python src/ffi_timing.py` without training and `python src/ffi_interpret.py` work offline. A fits the exposure-integrated historical shape. B uses the global reflection minimum. Both are referenced to the same old A ephemeris, with its covariance propagated. The TESS fit in [ffi_comparison.csv](results/ffi_comparison.csv) estimates the shift at the epoch of the Hubble primary due to a persistent common curvature. Hubble differences appear as hypotheses only. Any clock terms in this file concern the TESS epochs. The independent image check overlaps the earlier 6131659 TESS control in epochs and photons.
+
+## Schedule and observed-data robustness
+
+`python src/calibration_span.py` searches all 210 subsets under shorter calibration intervals. `python src/coobserve.py` tries additional parallel scheduling under a different hardware assumption. The choice of years is optimized for each candidate calendar. The ordering of individual visits is heuristic. For a shared network with daily calibration use [network_times.csv](results/network_times.csv), retaining `chosen=1`. For a serial instrument with full-campaign calibration use [nonoverlap.csv](results/nonoverlap.csv), retaining `selected=1`. These are nominal BJD TDB cycle predictions with no visibility or allocation guarantee. Update the ephemerides before any observations.
+
+`python src/repaired_check.py` starts from the unmodified local and exhaustive timings. The two reductions share 8,480 events. It keeps the original 14-star fit and the original decision separate from all corrected fits. Its alternative distance shuffles remain diagnostics in the presence of period imbalance.
