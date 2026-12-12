@@ -1,0 +1,14 @@
+{
+  "expected": 290,
+  "used": 242,
+  "profiled_nuisance_rank": 54,
+  "tested_rank": 188,
+  "delta_info": 7.970788314906337e-07,
+  "scale": 39648.05118146661,
+  "white_se": 1120.0808244639315,
+  "whitened_null_chi2": 7742.512688508123,
+  "nominal_p": 0.0,
+  "model_misfit": true,
+  "early_scale": 33602.51070488449,
+  "early_white_se": 3351.9569167533887
+}
