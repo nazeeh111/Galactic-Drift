@@ -7,6 +7,7 @@ external generators are needed by the manuscript.
 import argparse
 import gzip
 import hashlib
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -55,8 +56,12 @@ def build(engine='auto',offline=False):
     else:
         calls=[['tectonic','-X','compile','--keep-logs']+(['--only-cached'] if offline else [])+['main.tex']]
     print('Building from',ARCHIVE.name,'in',directory.name,flush=True)
+    # Use the first public manuscript revision's timestamp by default.
+    # PDF object identifiers and creation times otherwise depend on wall time.
+    env=dict(os.environ,TZ='UTC',FORCE_SOURCE_DATE='1')
+    env.setdefault('SOURCE_DATE_EPOCH','1797107096')
     for cmd in calls:
-        subprocess.run(cmd,cwd=directory,check=True)
+        subprocess.run(cmd,cwd=directory,check=True,env=env)
     log=(directory/'main.log').read_text(errors='replace')
     trouble=[line for line in log.splitlines() if any(phrase in line for phrase in
         ['Overfull','undefined','Missing character','multiply defined','LaTeX Error','Rerun to get'])]

@@ -32,6 +32,7 @@ results:
 	"$(PYTHON)" src/errors.py
 	"$(PYTHON)" src/schedule.py
 	"$(PYTHON)" src/realization.py
+	"$(PYTHON)" src/visit_risk.py
 	"$(PYTHON)" src/calibration_span.py
 	"$(PYTHON)" src/coobserve.py
 	"$(PYTHON)" src/budget.py
