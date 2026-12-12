@@ -2,7 +2,7 @@
 import re
 import tarfile
 import unittest
-from bundle import ROOT,TEX,ART,ARCHIVE,PAPER
+from bundle import ROOT,TEX,ART,ARCHIVE,PAPER,commands
 
 
 class Release(unittest.TestCase):
@@ -17,6 +17,18 @@ class Release(unittest.TestCase):
                 if member.name.endswith('.pdf'):self.assertTrue(b.startswith(b'%PDF-'))
         self.assertTrue(PAPER.read_bytes().startswith(b'%PDF-'))
         self.assertIn(b'%%EOF',PAPER.read_bytes()[-100:])
+
+    def test_local_resource_selection(self):
+        # Test argument construction only. Real compilation uses the local TeX distribution.
+        cmd,=commands(resources=ROOT)
+        self.assertEqual(cmd[0],'tectonic')
+        self.assertIn('--only-cached',cmd)
+        self.assertEqual(cmd[cmd.index('--bundle')+1],str(ROOT))
+        self.assertEqual(cmd[-1],'main.tex')
+        self.assertNotIn('--bundle',commands('tectonic',True)[0])
+        self.assertEqual(len(commands('pdflatex')),3)
+        with self.assertRaises(ValueError):commands('pdflatex',resources=ROOT)
+        with self.assertRaises(FileNotFoundError):commands(resources=ROOT/'nonexistent-test-bundle.ttb')
 
     def test_reference_closure(self):
         body='\n'.join((ROOT/'paper'/file).read_text() for file in TEX)

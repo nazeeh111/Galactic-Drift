@@ -37,7 +37,24 @@ def package():
     return ARCHIVE
 
 
-def build(engine='auto',offline=False):
+def commands(engine='auto',offline=False,resources=None):
+    """An explicit local resource bundle also disables automatic relay discovery."""
+    if resources is not None:
+        if engine=='pdflatex':raise ValueError('the optional resource bundle is for Tectonic')
+        engine='tectonic'
+        resources=Path(resources).resolve(strict=True)
+        offline=True
+    if engine=='auto':
+        engine='pdflatex' if shutil.which('pdflatex') else 'tectonic'
+    if engine=='pdflatex':
+        return [['pdflatex','-interaction=nonstopmode','-halt-on-error','-no-shell-escape','main.tex']]*3
+    args=['tectonic','-X','compile','--keep-logs']
+    if resources is not None:args+=['--bundle',str(resources)]
+    if offline:args+=['--only-cached']
+    return [args+['main.tex']]
+
+
+def build(engine='auto',offline=False,resources=None):
     # Make the source archive first. Do not rely on previously generated .aux files.
     package()
     (ROOT/'work').mkdir(exist_ok=True)
@@ -49,12 +66,7 @@ def build(engine='auto',offline=False):
             data=t.extractfile(record).read()
             if data!=(ROOT/'paper'/record.name).read_bytes(): raise ValueError('source mismatch')
             (directory/record.name).write_bytes(data)
-    if engine=='auto':
-        engine='pdflatex' if shutil.which('pdflatex') else 'tectonic'
-    if engine=='pdflatex':
-        calls=[['pdflatex','-interaction=nonstopmode','-halt-on-error','-no-shell-escape','main.tex']]*3
-    else:
-        calls=[['tectonic','-X','compile','--keep-logs']+(['--only-cached'] if offline else [])+['main.tex']]
+    calls=commands(engine,offline,resources)
     print('Building from',ARCHIVE.name,'in',directory.name,flush=True)
     # Use the first public manuscript revision's timestamp by default.
     # PDF object identifiers and creation times otherwise depend on wall time.
@@ -76,7 +88,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--engine',choices=('pdflatex','tectonic','auto'),default='auto')
     parser.add_argument('--offline',action='store_true',help='use only the local Tectonic cache')
+    parser.add_argument('--resource-bundle',type=Path,
+                        help='local Tectonic resource directory or bundle, implies --only-cached')
     parser.add_argument('--pack-only',action='store_true')
     args=parser.parse_args()
     if args.pack_only: print(package())
-    else: build(args.engine,args.offline)
+    else: build(args.engine,args.offline,args.resource_bundle)
