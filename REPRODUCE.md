@@ -15,7 +15,7 @@ make check PYTHON=.venv/bin/python
 git status --short
 ```
 
-The check verifies input hashes, the original masked estimates and the public random commitments. It builds challenge inputs under ignored `work/`, fits masked cases, then scores them. It also retimes actual integrated Kepler measurements. The blank, clock-only, field, intrinsic alias and amplification have numerical checks. A failure of interpolation as a physical clock test is an expected scientific result. `make quick` runs the fastest timing challenge alone. For a direct run without make, set `PYTHONPATH=src` for test discovery, limit BLAS to one thread, then run `python -m unittest discover -s tests -v` and `python src/replay.py`. Do not disable Python assertions.
+In a full clone `make history PYTHON=.venv/bin/python` also checks the [evidence sequence](HISTORY.md) against ancestry. The ordinary replay needs no Git history. The check verifies input hashes, the original masked estimates and the public random commitments. It builds challenge inputs under ignored `work/`, fits masked cases, then scores them. It also retimes actual integrated Kepler measurements. The blank, clock-only, field, intrinsic alias and amplification have numerical checks. A failure of interpolation as a physical clock test is an expected scientific result. `make quick` runs the fastest timing challenge alone. For a direct run without make, set `PYTHONPATH=src` for test discovery, limit BLAS to one thread, then run `python -m unittest discover -s tests -v` and `python src/replay.py`. Do not disable Python assertions.
 
 ```sh
 make results PYTHON=.venv/bin/python
@@ -91,10 +91,11 @@ With all 28 public field light curves in `work/photometry/`, run the longer chec
 
 ## Physical delays and reported times
 
-The [timing protocol](simulations/FORWARD.md) separates a clock translation of reported dates from an eclipse moving through fixed exposure boundaries. The reduced replay works offline from the saved window measurements. The longer replay needs the 28 catalog products for the 14 matched stars under `work/photometry/`. Run the last three commands after acquiring those inputs. The raw check remeasures both the repaired clock experiment and the physical experiment. The optional audits recompute the transfer for each event and the analytic response of the reflection fit.
+The [timing protocol](simulations/FORWARD.md) separates a clock translation of reported dates from an eclipse moving through fixed exposure boundaries. The reduced replay works offline from the saved window measurements. The longer replay needs the 28 catalog products for the 14 matched stars under `work/photometry/`. Run the last three commands after acquiring those inputs. The raw check remeasures the repaired clock experiment, the uniform-disk experiment and the independent shape test. For the latter only, use `python src/shape_test.py replay --jobs 2`. It requires the 28 original survey products and checks the clock, affine and physical verdicts from individual exposures. The optional audits recompute the transfer for each event and the analytic response of the reflection fit.
 
 ```sh
 .venv/bin/python src/forward.py verify
+.venv/bin/python src/shape_test.py verify
 make raw-check PYTHON=.venv/bin/python JOBS=2
 .venv/bin/python src/forward_audit.py --replay --exhaustive --jobs 2
 .venv/bin/python src/reflection_response.py --extract
@@ -150,6 +151,10 @@ python src/ffi_consistency.py
 * `python src/ffi_timing.py` without training and `python src/ffi_interpret.py` work offline. A fits the exposure-integrated historical shape. B uses the global reflection minimum. Both are referenced to the same old A ephemeris, with its covariance propagated. The TESS fit in [ffi_comparison.csv](results/ffi_comparison.csv) estimates the shift at the epoch of the Hubble primary due to a persistent common curvature. Hubble differences appear as hypotheses only. Any clock terms in this file concern the TESS epochs. The independent image check overlaps the earlier 6131659 TESS control in epochs and photons.
 
 The [conditional comparison](results/intermission.csv) includes the covariance due to the same historical linear prediction in both later measurements. Its absolute-clock assumption is stronger than the one in the main field fit. A freely fitted offset for each HST visit eliminates that target's additional constraint.
+
+## Historical TESS offset and the clock-rate alias
+
+`python src/clock_comparison.py` works offline. It tests the rounded simultaneous [offsets](data/verification/von_essen.csv), allowing an overall error rescaling or additional random scatter. The [omission table](results/tess_clock_influence.csv) removes one occasion or an entire source. The independent rate experiment injects a constant drift into our observed TESS primaries and refits each binary's epoch and period. Its results refer to our data and retain the original authors' posterior as a separate, quoted result.
 
 ## Astrometric sensitivity
 

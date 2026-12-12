@@ -36,7 +36,10 @@ def verify_paths():
                 'simulations/survey_recovery.csv','simulations/reflection_branches.csv',
                 'simulations/forward.sha256','simulations/forward_masked.csv',
                 'simulations/forward_estimates.csv','simulations/forward_recovery.csv',
-                'simulations/physical_global_response.csv'}
+                'simulations/physical_global_response.csv','simulations/shape.sha256',
+                'simulations/shape_estimates.csv','simulations/shape_masked.csv',
+                'simulations/shape_recovery.csv','simulations/shape-seed.txt',
+                'data/exploratory/moment_dates.csv','data/verification/von_essen.csv'}
     require(required <= seen,'incomplete checksum manifest')
     print('Verified',len(seen),'frozen inputs and archived predictions',flush=True)
 
@@ -101,6 +104,9 @@ def replay(quick=False):
         import forward
         print('Refitting physical-flux and clock cases from the saved anonymous survey windows',flush=True)
         forward.main('verify',1)
+        import shape_test
+        print('Refitting masked alternate-shape and affine cases with A, B and C',flush=True)
+        shape_test.run('verify',1)
     verify_paths()
     print('PASS','timing level only' if quick else 'all timing, flux and survey checks',flush=True)
 

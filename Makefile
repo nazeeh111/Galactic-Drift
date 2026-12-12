@@ -43,6 +43,7 @@ results:
 	"$(PYTHON)" src/population.py
 	"$(PYTHON)" src/forecast_figures.py
 	"$(PYTHON)" src/figure3.py
+	"$(PYTHON)" src/clock_comparison.py
 	"$(PYTHON)" src/planets.py
 	"$(PYTHON)" src/stellar_audit.py --offline
 	"$(PYTHON)" src/clock_diagnostic.py --summary
@@ -107,3 +108,8 @@ raw-check:
 	"$(PYTHON)" -u src/local_clock.py replay --jobs $(JOBS) --no-cache
 	"$(PYTHON)" src/local_losses.py --verify
 	"$(PYTHON)" -u src/forward.py replay --jobs $(JOBS)
+	"$(PYTHON)" -u src/shape_test.py replay --jobs $(JOBS)
+
+.PHONY: history
+history:
+	"$(PYTHON)" src/history.py
