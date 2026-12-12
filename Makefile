@@ -39,6 +39,15 @@ results:
 	"$(PYTHON)" src/go_effect.py
 	"$(PYTHON)" src/hst_sampling.py
 	"$(PYTHON)" src/population.py
+	"$(PYTHON)" src/planets.py
+	"$(PYTHON)" src/stellar_audit.py --offline
+	"$(PYTHON)" src/clock_diagnostic.py --summary
+	"$(PYTHON)" src/reflection_audit.py
+	"$(PYTHON)" src/global_reflection.py
+	"$(PYTHON)" src/scan_timing.py
+	"$(PYTHON)" src/scan_disk.py
+	"$(PYTHON)" src/hst_contrasts.py
+	"$(PYTHON)" src/scan_recenter.py summary
 
 fetch:
 	"$(PYTHON)" src/catalog.py fetch $(GITHUB)
@@ -70,5 +79,6 @@ reduce:
 
 figures:
 	"$(PYTHON)" src/figures.py
+	"$(PYTHON)" src/fig_hst.py
 paper:
 	"$(PYTHON)" src/bundle.py

@@ -85,7 +85,7 @@ def exact(x,y,lo=-.17,hi=.17):
     return location,cost,direct
 
 
-def run():
+def run(destination=RESULT):
     raw=read(CASE)
     output=[]
     for row in select():
@@ -110,7 +110,7 @@ def run():
             global_error_s=r1[1]-r0[1]-shift,local_error_s=r1[2]-r0[2]-shift,
             base_above_global=r0[3],translated_above_global=r1[3],
             base_local_minus_global_s=r0[2]-r0[1]))
-    write(RESULT,output)
+    write(destination,output)
     stable=[r for r in output if not int(r['wing'])+int(r['background'])]
     print('affected, unchanged',len(output),len(stable))
     for rows in (stable,output):
@@ -120,6 +120,7 @@ def run():
           r['translated_above_global'])>1.e-13 for r in stable))
     print('mismatch after local centering vs exact >1 s',
           sum(abs(r['base_local_minus_global_s'])>1. for r in output))
+    return output
 
 
 if __name__=='__main__':

@@ -30,7 +30,10 @@ def verify_paths():
     required = {'data/observations/matched.csv','data/observations/flux_windows.csv',
                 'data/design/early.csv','data/design/pairs.csv','data/design/forecast.json',
                 'simulations/flux_masked.csv','simulations/masked_estimates.csv',
-                'simulations/timewarp_masked.csv'}
+                'simulations/timewarp_masked.csv','simulations/local_clock_masked.csv',
+                'simulations/local_clock_estimates.csv','simulations/local_clock.sha256',
+                'data/exploratory/local_times.csv','data/observations/hst_photometry.csv',
+                'simulations/survey_recovery.csv','simulations/reflection_branches.csv'}
     require(required <= seen,'incomplete checksum manifest')
     print('Verified',len(seen),'frozen inputs and archived predictions',flush=True)
 
@@ -90,8 +93,10 @@ def replay(quick=False):
             print('Refitting integrated data for',task.__name__,flush=True)
             task.main('replay')
             check()
+        import survey_replay
+        survey_replay.verify()
     verify_paths()
-    print('PASS','timing level only' if quick else 'all three replay checks',flush=True)
+    print('PASS','timing level only' if quick else 'all timing, flux and survey checks',flush=True)
 
 
 if __name__=='__main__':
