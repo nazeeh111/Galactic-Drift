@@ -58,6 +58,7 @@ results:
 	"$(PYTHON)" src/astrometric_check.py
 	"$(PYTHON)" src/forward_audit.py
 	"$(PYTHON)" src/reflection_response.py
+	"$(PYTHON)" src/moment.py
 
 fetch:
 	"$(PYTHON)" src/catalog.py fetch $(GITHUB)
