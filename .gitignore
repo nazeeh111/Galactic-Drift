@@ -1,0 +1,12 @@
+work/
+.venv/
+.cache/
+.stackplus-review/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+*.fits*
+*.aux
+*.log
+*.out

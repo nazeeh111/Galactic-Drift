@@ -1,0 +1,9 @@
+# Input inventory
+
+The public, versioned catalog files in [Banerjee's cross-match repository](https://github.com/ronastro02/TESS-Kepler-EB-Cross-Match/tree/344e599c217430ef7d4502efd972df5b91a16523) are the Villanova [Kepler eclipsing binaries](https://keplerebs.villanova.edu/) export (2019 revision) and [TESS eclipsing binaries](https://archive.stsci.edu/hlsp/tess-ebs) table (4,584 rows in the mirror). We independently join by position and period. The mirror may differ from live MAST. The input file is not Banerjee's missing-EB list.
+
+For distance selection use Berger et al. (2020) [Table 1](https://github.com/ExoJulia/SysSimData/blob/7df20e730dafa3e24ff5ae82a1fd5482c71cc2a1/GKSPCPapTable1_2020-04-16.txt), Gaia DR2 by KIC. Astrometric sensitivity uses Megan Bedell's [Gaia–Kepler](https://gaia-kepler.fun/) DR3 one-to-one FITS cross-match. Source IDs are decimal integers. Do not open as floating point. We acknowledge ESA Gaia and DPAC, NASA Kepler and TESS, MAST at STScI and both EB working groups.
+
+The early coverage test uses the 62,262-row [Kepler-34 series](https://github.com/digdugh/alles/blob/015507cf8785b90201a74d25971701a1b2b547e2/KEPLER.csv). The repository calls it an example. The nonuniform 29.4 min sampling, mission gaps and two early eclipse sequences match KIC 8572936 and phase 0.621. Mission processing provenance and quality masks are unverified. Only dates were used for the forecast. This is a known [circumbinary planet host](https://doi.org/10.1038/nature10768), excluded from the field estimator. Computed times in the window table are linear ephemeris predictions. They are not observed midpoints.
+
+Raw third-party products are not redistributed. Source paths and Git object checksums live in [catalog.py](src/catalog.py). This project does not change the terms of the original data.
