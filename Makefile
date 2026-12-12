@@ -42,6 +42,7 @@ results:
 	"$(PYTHON)" src/hst_sampling.py
 	"$(PYTHON)" src/population.py
 	"$(PYTHON)" src/forecast_figures.py
+	"$(PYTHON)" src/figure3.py
 	"$(PYTHON)" src/planets.py
 	"$(PYTHON)" src/stellar_audit.py --offline
 	"$(PYTHON)" src/clock_diagnostic.py --summary

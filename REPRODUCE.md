@@ -126,6 +126,12 @@ python src/forecast_figures.py --extract
 
 The second command works with the public download cached as `work/proposal.tar.gz`. The exact equal-width-bin calculation and pixel conventions are documented in the code. The 20 heights in each of four readouts are digitized measurements of the same figure. They are not posterior draws. Scope the comparison to the original arXiv version.
 
+### Plotted cadence and numerical HST forecast
+
+`python src/figure3.py` uses the [derived sampling information](data/verification/proposal_sampling.csv) and the integrated Kepler template. It evaluates [1,024 Gaussian realizations](simulations/proposal_marginal.csv) per design and baseline choice. Repeat the optional input extraction with `python src/figure3.py --extract` using Pillow and the checked source archive and `python src/figure3.py --train` with the Kepler file for KIC 4144236. The training output is a 120 s integration of the fitted template on 8,001 positions spanning plus or minus 0.21 day. Run the no-argument command again to score it. No WFC3 data for this example enter these simulations.
+
+Fig. 3a shows five groups. We measure timing slopes over the visible grid. An extra visit outside the plot is a sensitivity check. The calculation cannot identify the exposure list used by the authors. The graphical slope diagnostic uses the geometry of the points at 104 ppm assumed noise. The graphic itself lacks the vertical resolution for a direct noise estimate. The numerical posterior uses an independently measured optical shape. Its free baseline and depth are marginalized analytically.
+
 ## Recompute the TESS check of the four Hubble targets
 
 The [supplemental lock](https://github.com/nazeeh111/Galactic-Drift/commit/981f3ba40a549ced8c80cf0b1fd6489871d71caa) covers 1,115 primary and secondary predictions across the four systems. The original timings and historical templates must be retained when comparing new photometry. All 38 FITS identifiers and source URLs are in [the cutout inventory](data/followup/ffi_products.csv). The source files are large, and the MAST service may regenerate creation headers. The script checks the product selection and scientific tables before accepting a different byte representation.
