@@ -1,0 +1,57 @@
+\section{How long must the calibration hold?}
+The earlier schedule assumes that a shared offset and a three-component
+direction error remain constant over each campaign. We repeated the
+optimization on the same nonoverlapping slots, with an independent set
+of four coefficients over shorter intervals. For an interval spanning
+$L$ days, group future midpoints by
+$\lfloor {\rm BKJD}/L-\phi\rfloor$ with $\phi=0,1/4,1/2,3/4$.
+We retain the instrument slope and all old nuisance terms. The intervals
+model errors in measured midpoints, without a physical model for resets
+during exposures. For a group with $n$ rows and direction design $N$,
+only $n-\operatorname{rank}[{\bf1},N]$ linear contrasts can survive.
+Further fitting of ephemerides may lower the information again.
+
+\begin{center}\small
+\captionof{table}{Effect of shorter calibration intervals on the serial
+calendar. Ranges vary the interval boundary. Surviving contrasts count
+only the 112 new observations, before profiling ephemerides. The last
+column reoptimizes the four years separately in each scenario.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Calibration & Contrasts & Original $\sigma_\lambda$ & Uniform $\sigma_\lambda$ & Best $\sigma_\lambda$\\
+\midrule
+Full campaign & 96 & 60.1 & 68.6 & 60.1\\
+14 days & 67--73 & 66.9--75.8 & 77.4--85.1 & 66.9--75.8\\
+7 days & 44--45 & 92.4--130.9 & 109.2--128.5 & 92.4--106.5\\
+3 days & 2--4 & 1060--1062 & 1015--1062 & 920--1060\\
+1 day or half a day & 0 & 1062 & 1062 & 1062\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+With the weekly boundary $\phi=0$, the nominal optimum now performs
+worse than uniform spacing. For a plan $Y$ and calibration scenario
+$s$, consider the worst fractional penalty relative to the best plan
+in each scenario,
+\begin{equation}
+ R(Y)=\max_s\left[\frac{\sigma_\lambda(Y,s)}
+   {\min_{Y'}\sigma_\lambda(Y',s)}-1\right].
+\end{equation}
+Over the campaign, fortnightly and weekly scenarios, the smallest
+penalty is 12.1\% for 2028, 2029, 2035 and 2036, compared with 22.9\%
+for the original optimum and 33.8\% for the uniform plan. All 210 serial
+schedules contribute zero information under daily resets.
+
+\paragraph{A network with linked clocks.}
+For the same total time on target, allow parallel lines of sight and
+group eclipses into integer BKJD days. Within 75 days of 15 July,
+greedily select days covering the most remaining distinct stars, breaking
+ties first by complete same-kind pairs. Use one event per stream per year.
+Searching the year subsets under daily resets then gives 2027, 2030,
+2035 and 2036, with 46 surviving contrasts and $\sigma_\lambda=104.9$
+versus 108.2 for uniform years. The best single year is 2036.
+The design requires up to nine simultaneous allocations including
+turnaround, a common reference and a shared direction model. Individual
+private clock offsets would erase the gain. These are planning calculations,
+with no claim of site visibility, network availability or known phases.
+\clearpage

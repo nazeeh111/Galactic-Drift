@@ -28,7 +28,8 @@ def table(n):
 
 def fig(name,h):
     DEST.mkdir(exist_ok=True)
-    c=canvas.Canvas(str(DEST/(name+'.pdf')),pagesize=(500,h),invariant=1,pageCompression=1)
+    c=canvas.Canvas(str(DEST/(name+'.pdf')),pagesize=(500,h),invariant=1,pageCompression=1,
+                    initialFontName='Body')
     c.setTitle(name.replace('_',' '))
     c.setAuthor('')
     c.setLineCap(1)

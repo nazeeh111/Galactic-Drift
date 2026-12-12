@@ -1,0 +1,61 @@
+\section{Timing information in the illustrated cadence}\label{app:sampling}
+We also measured the left panel of Fig.~3 of the proposal. Blue
+markers fall in five visible groups. We find 28 markers along each
+flat segment, including a partially clipped last marker. The text
+describes six orbits. Another group could be outside the frame.
+The figure alone does not establish which orbits entered the chains.
+
+We calibrate the axes using seven time and eight intensity ticks.
+The leading colored edges along the flat part of the light curve give
+a spacing of approximately 122 s and a recurrence of 5,760 s.
+On the sloping segments we fit the plotted circles in reverse order,
+masking pixels covered by later markers and using a softened circular
+edge. We vary the blue radius from 7.4 to 7.8 pixels, assume 28
+points per group on the measured grid and estimate derivatives from
+local quadratic fits spanning three, five or seven points. Treat the
+three flat groups as having zero slope. This measures the large-scale
+shape. At roughly 704 ppm per vertical pixel the plot cannot resolve
+the assumed 104 ppm photometric errors.
+
+For a specified set of slopes $v$ per second with equal independent
+flux errors $\sigma_f$, the conditional timing error is
+$\sigma_f/\|M_Zv\|$ for nuisance projector $M_Z$. Taking the slopes
+literally gives 0.229--0.232 s with everything except the shift known,
+0.239--0.241 s with depth and a linear baseline fitted and 0.593--0.600 s
+with separate orbit offsets and a common slope. For the first case
+a timing error of 0.1~s would require about 45 ppm at the same
+sampling. These ranges reflect the readout choices alone. Gaps,
+unseen data or unresolved structure could change them.
+
+\paragraph{A separate posterior calculation.}
+We used the optical template of Section 2 at the measured times,
+integrated at 120 s. For each of three schedules we drew 1,024
+realizations with 104 ppm independent Gaussian noise. At each trial
+shift $\tau$ the design $X_\tau$ contains the profile, offset terms
+and a slope. With flat priors on those coefficients and on $\tau$
+between $-24$ and $+24$ s, analytic marginalization gives
+\begin{equation}
+ p(\tau\mid f)\ \propto\
+ |X_\tau^\mathsf{T}X_\tau|^{-1/2}
+ \exp\left[-\frac{\|(I-X_\tau X_\tau^+)f\|^2}{2\sigma_f^2}\right].
+\end{equation}
+The grid spacing is 0.02 s. All endpoint densities are below
+$10^{-19}$ of their peaks. The third schedule extends the visible
+grid by one group on the right as a sensitivity check.
+\begin{center}\small
+\captionof{table}{Median posterior standard deviation in seconds.
+Scatter is the sample standard deviation of posterior means under
+the single-offset model. All schedules are simulations.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Schedule & Samples & One offset & Scatter & Orbit offsets\\
+\midrule
+Visible spacing and phase & 140 & 0.344 & 0.346 & 1.404\\
+Six groups centered on eclipse & 168 & 0.334 & 0.337 & 1.741\\
+Visible phase plus another group & 168 & 0.339 & 0.338 & 1.403\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The optical and graphical calculations use different shapes.
+Neither recovers the unreported parameters of the infrared model.
+\clearpage

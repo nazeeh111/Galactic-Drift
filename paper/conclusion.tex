@@ -1,0 +1,62 @@
+\section{What remains unresolved}
+The design retains a distance contrast after fitting shared timing
+errors. We do not detect the corresponding acceleration. The formal
+error already exceeds the benchmark by three orders of magnitude.
+The observed value is only 1.22 times the scale of the seven-pair
+jackknife. The locked decision required five empirical standard
+errors, stable inferences across estimators, calibration and pair
+omissions, an adequate prediction and independent validation. These
+conditions fail. The jackknife is too small and the contamination too
+poorly specified to turn the result into a confidence limit.
+
+\paragraph{What is missing from the forecast.}
+An exact reproduction of the example in \cite{chak} needs its
+exposure list, spectral and binary model, noise and prior settings,
+and samples for the illustrated posterior. Target IDs and the
+parameter choices for each contaminant cut are needed to reproduce
+the screened population. Our sample tests the available overlap.
+It cannot establish a floor for all long-period detached binaries.
+
+\begin{center}\small
+\captionof{table}{Observations that could discriminate between causes.
+Each complements a specific limitation of timing alone.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{0.25\linewidth}p{0.69\linewidth}@{}}
+\toprule
+Unresolved effect & Measurement and limitation\\
+\midrule
+Offsets and rates &
+Observe the same eclipses with clocks tied independently to a
+time standard, repeatedly across instrument changes. A single
+overlap constrains an offset at one date.\\[3pt]
+Directional timing &
+Use spacecraft state vectors and propagated positions, then
+time several directions and multiple distances per calibration
+interval. Four independent sky coefficients require more than
+four independent rows to leave a contrast.\\[3pt]
+Cycle count and shape &
+Bridge gaps with intermediate eclipses. Resolve ingress and egress
+of both minima in multiple bands. Independent apertures test
+dilution. Opposite shifts probe spot and apsidal effects.\\[3pt]
+Transverse motion &
+Measure distance and proper motion with an astrometric orbit
+for any unresolved companion. The positive transverse term has
+the same time dependence as the field.\\[3pt]
+Companion acceleration &
+Combine systemic velocities and astrometry over an appreciable
+fraction of the outer period. A short arc can still be a parabola.\\[3pt]
+Intrinsic $\dot P$ &
+Obtain independent constraints on spin, tides, mass transfer and
+orbital dynamics. Compare systemic velocity drifts after accounting
+for companions. Otherwise justify a conditional population mean
+with stellar properties balanced across distance.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For the seven pairs, the equivalent differential change in systemic
+velocity over a decade is only 0.32--1.32 cm\,s$^{-1}$ from
+$2c|\Delta t|/D$. Intrinsic differences of about
+$1.1$--$4.4\times10^{-12}$ yr$^{-1}$ in $\dot P/P$ suffice to mimic it.
+Independent timing on unused seasons can test a revised noise model.
+Even perfect recovery on a longer series cannot separate arbitrary
+source period derivatives from the field in Eq.~\eqref{eq:model}.
+\clearpage

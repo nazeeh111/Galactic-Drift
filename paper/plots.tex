@@ -1,0 +1,56 @@
+\section{Numerical checks on the published figures}\label{sec:figures}
+The source of version 1 of \cite{chak} contains the plotted figures
+without the simulation code or posterior draws. We read three of the
+files directly. These checks separate what was plotted from what can be
+reproduced from the stated equations and observing assumptions.
+
+\paragraph{The HST forecast.}
+The 1960 by 660 pixel image for Fig.~3 labels the horizontal axis of the
+posterior panel in seconds. The ticks at $-0.6,0,0.6,1.2$ are about 100
+pixels apart per 0.6 s. Linear calibration gives about 166 pixels per
+second. The two vertical dashed lines are about 115 pixels apart, giving
+a half-spacing of 0.346--0.348 s. The caption does not define those
+lines as quantiles. Independently, we measured the heights of the 20
+bins, avoiding vertical edges and dashed strokes. For bin centers $m_j$,
+widths $w_j$ and normalized areas $p_j$, our estimate assumes uniform
+mass inside each bin,
+\begin{equation}
+ \bar m=\sum_j p_jm_j,\qquad
+ s^2=\sum_jp_j\big[(m_j-\bar m)^2+w_j^2/12\big].
+\end{equation}
+Across four intensity thresholds, the plotted standard deviation is
+0.350--0.352 s. The central 68\% half-width is 0.354--0.356 s.
+The range tests raster readout only. It excludes uncertainty from binning
+and missing tails. This agrees in scale with our independent 0.352 s
+sampling calculation. We cannot reconcile either result with the
+0.1 s stated for this example. We do not have the original chains,
+parameter priors or exact exposure list.
+
+\paragraph{The contaminant curves.}
+The vector paths of Fig.~1 give a horizontal benchmark of 0.11625 s.
+We inverted the labeled log axes to compare the model at ten days and
+the crossings of the separately specified 0.1 s cut.
+\begin{center}\small
+\captionof{table}{Absolute ten-year shifts for the upper panel.
+The equation column uses the explicit solar-twin choices of Appendix A.
+Crossings interpolate in log space.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Mechanism & Plotted (s) & Equations (s) & Plotted crossing (d)\\
+\midrule
+Tidal decay & 6.691 & 0.542 & 26.58\\
+Relativistic apsidal motion & 0.00120 & 0.00194 & 1.54\\
+Tidal quadrupole & 0.0682 & 0.00205 & 9.51\\
+Rotational quadrupole & 0.00121 & 0.0000364 & 5.59\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The normalizations differ by different factors. The plotted decay
+slope is $-4.30$ versus $-13/3$ in the equations.
+In the middle panel the tidal-quadrupole series encodes 705 markers
+including clipped points. Each period matches a unique table 4 period
+to better than $2\times10^{-11}$ fractionally. We count 215 below
+0.1 s and 223 below the plotted horizontal line. The 23 unrepresented
+systems allow 215--238 to pass the first cut. The reported 230 is
+possible from this count alone. Its membership remains unresolved.
+\clearpage

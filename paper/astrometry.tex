@@ -1,0 +1,61 @@
+\section{Astrometric uncertainty and a revised match}
+The pairs in Table~\ref{tab:pairdelays} define the direction and
+sign of the measurement. The proper-motion correction is larger
+than the field in six pairs. Its uncertainty and that of the
+predicted field share the same distance. Perturbing the two
+corrections independently would misstate the error in the sum.
+
+\begin{center}\small
+\captionof{table}{Locked target IDs, angular separation, DR3 median
+distances and ten-year delay with an initially known ephemeris.
+Both delay columns are far minus near in the original order.
+The field column includes the Solar System subtraction.}\label{tab:pairdelays}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+ & Near KIC & Far KIC & deg & Near (kpc) & Far (kpc) & Field (ms) & Motion (ms)\\
+\midrule
+1 & 3241619 & 5285607 & 2.47 & 0.350 & 0.714 & $-1.76$ & $+30.01$\\
+2 & 9641031 & 8953426 & 2.98 & 0.134 & 0.974 & $-4.51$ & $-31.45$\\
+3 & 6891512 & 6228703 & 1.04 & 0.462 & 1.127 & $-3.09$ & $-1.31$\\
+4 & 11922782 & 11817750 & 1.41 & 0.233 & 0.967 & $-4.30$ & $-10.46$\\
+5 & 10480952 & 9837578 & 1.32 & 0.666 & 1.925 & $-6.95$ & $+15.45$\\
+6 & 10156064 & 9913481 & 1.81 & 0.616 & 0.978 & $-1.66$ & $+7.82$\\
+7 & 3335816 & 4737302 & 1.53 & 0.601 & 0.969 & $-2.12$ & $-7.54$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{Incomplete covariance.}
+The one-to-one cross-match provides marginal parallax and
+proper-motion errors. We lack their full correlation matrices.
+Let $h^\mathsf{T}y$ be the fixed-weight field estimate and
+$w^\mathsf{T}=h^\mathsf{T}Q$. For each source form the three terms
+$\delta_j=w_i\sigma_j\partial(g_i+\mu_i^2d_i/A_0)/\partial z_j$ at
+unit field, for $z=(\varpi,\mu_{\alpha*},\mu_\delta)$. We linearize
+with $\partial d/\partial\varpi\simeq-d^2$ in kpc and mas. A correlation
+matrix is a Gram matrix of unit vectors, so the standard deviation
+of their signed sum lies in
+\begin{equation}
+ \left[\max(0,2\|\delta\|_\infty-\|\delta\|_1),\ \|\delta\|_1\right].
+\end{equation}
+The endpoints follow by arranging the scaled vectors to close a
+polygon if possible, or on a line. For independent stars and independent
+extra 0.020 mas parallax errors, quadrature gives 0.0207--0.0262 in
+field units. Allowing all correlations including cross-star terms
+gives an upper envelope of 0.1013. These local results do not bound
+systematic bias. A second calculation using 32,768 draws from the
+gridded distance densities, independent proper-motion errors and the
+independent floor gives 0.0234. The earlier 0.0271 calculation also
+perturbed a common parallax zero point.
+
+\paragraph{A different pair.}
+Applying the same cuts with DR3 to all 72 candidates gives 21 eligible
+systems and replaces only pair 1. KIC 10091257 and 10686876 are
+$1.35^\circ$ apart at 0.569 and 1.058 kpc. The more distant member has
+the shorter period and a reported pulsator and possible tertiary
+\cite{liakos}. We locked a separate design. In the first two ideal
+TESS windows, primary shifts after fitting the \kep{} line are $-1.92$
+and $-3.58$ ms. At 120 s cadence the optimistic uncertainties of the
+mean differences from prediction are 7.78 and 1.29 s. No new paired
+timings enter the results reported here.
+\clearpage

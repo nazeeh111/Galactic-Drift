@@ -1,0 +1,302 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.95in,right=0.95in,top=0.86in,bottom=0.92in,footskip=0.39in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What survives clock subtraction in Galactic acceleration measurements with eclipsing binaries?},pdfauthor={}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\kms}{\mathrm{km\,s^{-1}}}
+\newcommand{\kpc}{\mathrm{kpc}}
+\newcommand{\ms}{\mathrm{ms}}
+\newcommand{\secnd}{\mathrm{s}}
+\newcommand{\acc}{\mathrm{m\,s^{-2}}}
+\newcommand{\aunit}{10^{-10}\,\acc}
+\newcommand{\oc}{O\!-\!C}
+\newcommand{\kep}{\textit{Kepler}}
+\newcommand{\tess}{TESS}
+\newcommand{\fig}[2]{\begin{center}\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth]{#1.pdf}\par
+\captionof{figure}{#2}\end{minipage}\end{center}}
+\newcommand{\linkdoi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\sref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries What survives clock subtraction in Galactic\\[4pt]
+acceleration measurements with eclipsing binaries?\par}
+\end{center}
+\begin{abstract}
+Timing corrections can absorb both clock errors and spatially smooth components of Galactic acceleration. We test what is measurable using 14
+detached candidates observed by \kep{} and TESS, matched in seven pairs by
+direction and observing windows. A benchmark Galactic field produces only
+1.66--6.95 milliseconds of differential delay per pair after ten years,
+before fitting ephemerides. We obtain 8,497 primary and secondary eclipse
+times by two methods. After fitting the ephemerides, removing window
+clocks, instrument trends and angular dipoles retains 9.62\% of the
+remaining information on the field. Its formal uncertainty is 1,062 times the model
+amplitude. The fitted amplitude is much larger still, but reverses sign
+with matched differencing, fails a withheld-season prediction test and
+varies strongly when individual pairs are removed. With a free intrinsic
+period derivative per binary the field is exactly unidentifiable.
+Both methods suppress an injected shared clock in a supplemental test. For a unit
+physical drift applied to the observed fluxes, the fitted template
+recovers $+1.001$ while wing reflection returns $-0.812$.
+Those estimators and an independent flux moment all turn
+some physical epoch and period changes into spurious curvature.
+The proposal's plotted posterior has a width near 0.35~s, compared
+with 0.1~s in the text. We reduce 374 Hubble Space Telescope scans
+of four other binaries. Their midpoints depend strongly on eclipse
+shape and calibration. We find no credible detection.
+\end{abstract}
+
+\section{One observable, several causes}
+The proposed experiment \cite{chak} compares the midpoint of a later eclipse
+to a prediction from earlier ones. Let $T$ be elapsed time in seconds and
+let positive acceleration be directed away from the Solar System barycenter
+(SSB). To first order in velocity over the speed of light $c$, a constant
+relative line-of-sight acceleration $a$ changes the observed period $P$ and
+accumulates an arrival-time delay
+\begin{equation}
+ \frac{\dot P}{P}=\frac{a}{c},\qquad
+ \Delta t(T)=\int_0^T\frac{a t}{c}\,dt=\frac{aT^2}{2c}.
+ \label{eq:delay}
+\end{equation}
+This expression assumes a known initial period and epoch. The measurement
+instead estimates both from the data. A common offset between missions,
+or a change in the binary's own clock, can also appear as curvature.
+
+We ask a narrower question than reconstruction of the full potential.
+Can these observations identify a distance-dependent component along
+nearby sightlines once calibration is included? We use a fixed field to
+define a scale, test a local distance slope separately, and identify what
+depends on a prior for orbital evolution. The analysis is a retrospective
+experiment on public data. The earlier catalog ephemerides were known
+during sample selection. Later TESS fluxes were reserved for a conditional
+prediction test.
+
+Three tests serve different purposes. A sampling experiment quantifies
+how much of an imposed timing drift is transferred. A conditional prediction
+test probes the assumed errors on later eclipse times. A population analysis
+asks which distributions of intrinsic period change would allow the
+field to be identified even with perfect measurements. A successful
+transfer need not imply either calibrated errors or a Galactic origin.
+\clearpage
+
+\section{Reconstructing the forecast}
+For a Julian decade $D=315\,576\,000$ s, the $10\,\mathrm{cm\,s^{-1}}$
+per decade scale used in section 2 of \cite{chak} implies
+$a=3.169\times10^{-10}\,\acc$. Equation~\eqref{eq:delay} gives
+$0.05263$ s. The separate $0.1$ s benchmark used in that work corresponds
+to $6.021\times10^{-10}\,\acc$, or $19.0\,\mathrm{cm\,s^{-1}}$ per decade.
+Neither number is a universal prediction for a star a kiloparsec away.
+
+For a trapezoid of depth $\delta$ with isolated linear edges of duration
+$\tau$, exposure length $I$, sample spacing $h$, and independent relative
+error $\sigma_f$, averaging each slope over the exposure gives
+\begin{equation}
+ \sigma_{t_c}=\frac{\sigma_f}{\delta}
+ \sqrt{\frac{h\,\max(\tau,I)}{2[1-\min(\tau,I)/(3\max(\tau,I))]}}.
+\end{equation}
+This continuous-sampling limit follows by integrating the squared derivative
+over both smeared edges \cite{price}. At $104$ ppm, $\delta=0.25$ and
+$h=I=120$ s it gives $0.082$ s for $\tau=600$ s and $0.194$ s for
+$\tau=3600$~s. Gaps and nuisance fits change the result.
+
+\fig{hst_sensitivity}{Synthetic Hubble Space Telescope (HST) visits for KIC 4144236. Each has
+six 96-minute orbits with 28 exposures per orbit. The horizontal axis shifts
+the schedule through one orbit. The curves profile a slope and eclipse depth
+with either one flux zero point or a separate one per orbit.}
+
+\noindent
+We estimated the latent profile from early \kep{} data of this 22.913-day
+binary, integrating a symmetric spline over the long exposures. We then
+reintegrated it at 120 s with the above depth and noise and varied orbital
+phase in one-minute steps. The 20-knot result with one baseline is
+$0.333$--$0.378$ s (median $0.352$ s). Using 12 or 28 knots gives medians
+of $0.350$ s. Across 56 real primary events our median formal error is
+$5.18$ s. The formal uncertainty of the fitted linear prediction ten years
+after the mean epoch is $6.09$ s. This test uses an optical shape and idealized
+HST gaps. It does not reproduce the exact infrared simulation, priors or
+posterior in \cite{chak}. Appendices~\ref{sec:figures} and \ref{app:sampling} check the histogram and cadence.
+A precise new time alone cannot remove uncertainty in the old prediction.
+\clearpage
+
+\section{Observations since the proposal}
+The most direct follow-up is HST GO-17505 \cite{program}. The program
+is complete. We matched the program coordinates to the Kepler Eclipsing
+Binary Catalog (KEBC) within $0.8$ arcsec and checked the periods to better
+than $0.001$ day. Table~\ref{tab:hst} uses the STScI execution report.
+The actual targets differ from the simulated example KIC 4144236.
+\begin{center}\small
+\captionof{table}{HST program 17505. The date is the UT start. The replacement
+for failed visit 04 is counted once.}\label{tab:hst}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrll@{}}
+\toprule
+Visit & Target & KIC & Orbits & Start & Disposition\\
+\midrule
+04 & KOI-6459 & 4847832 & 9 & 2024 Apr 20 & Failed, archived\\
+01 & KOI-6667 & 6131659 & 8 & 2025 Feb 19 & Archived\\
+03 & KOI-7153 & 9284741 & 8 & 2025 Mar 22 & Archived\\
+05 & KOI-6459 & 4847832 & 9 & 2025 Mar 27 & Repeat, archived\\
+02 & KOI-3476 & 5986209 & 7 & 2026 Feb 17 & Archived\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The four nonfailed visits total 32 orbits. The plan lists WFC3/IR spatial
+scans. The August 2026 exposure catalog \cite{paec} has 518 program entries,
+including 513 with grism G141. Removing visit 04 leaves 374 G141 entries
+with nominal durations 134--224 s. We matched the full dataset names to
+the shorter HEASARC entries by prefix and checked target, filter, duration
+and release date. The latest listed release is 18 August 2026.
+An executed visit establishes neither a usable eclipse nor subsecond absolute
+timing. The detector analysis follows in a separate section. A search of arXiv, the journal
+and conference literature and STScI program records through 12 December
+2026 did not locate a validated Galactic acceleration from these visits.
+That is a bounded search result. Calibrated midpoints, exposure weighting,
+instrumental covariance and demonstrably stable old ephemerides remain
+critical inputs. The spatial-scan guidance \cite{wfc3} calls for
+examining the individual infrared readouts. A standard fitted count rate
+can distort a moving spectrum.
+
+\subsection{What TESS timing verification constrains}
+Von Essen et al. \cite{essen} compared 12 contemporaneous eclipse observations
+and found TESS ahead by $5.8\pm2.5$ s, or $3.8\pm2.5$ s accounting for
+a $2$ s error. They reported $0.009\pm0.015$ s/day from 405 times of 26
+binaries. A global offset, a rate and a quadratic acceleration have different
+units and different observability. In one instrument with freely fitted
+periods, a common linear change of time scale is absorbed by those periods
+in the linear model. Breaking this symmetry requires external information,
+calibrated clocks or overlapping instrument baselines. The historical
+verification does not certify millisecond inter-mission curvature.
+The 2 s correction applied from sector 20 \cite{essen}. Release notes
+document changes \cite{clock}. We apply no universal correction to
+heterogeneous reprocessed files.
+
+\subsection{Independent astrophysical evidence}
+Borkovits et al. \cite{triples} extended \kep{} timing diagrams using
+TESS and some ground observations, identifying 243 candidate hierarchical
+triples. Another TESS study found 168 candidates in the northern continuous
+viewing region \cite{nc}. Both show the importance of long baselines for
+diagnosing multiple systems. Neither count estimates the contamination
+fraction for our selected pairs.
+\clearpage
+
+\input{clock}
+\section{The field and the observable subspace}
+For a unit vector $\mathbf{n}_i$ toward the source at distance $d_i$,
+the differential signal is
+\begin{equation}
+ a_i=\mathbf{n}_i\cdot[\mathbf{g}(\mathbf{R}_\odot+
+ d_i\mathbf{n}_i)-\mathbf{g}(\mathbf{R}_\odot)].
+\end{equation}
+Use $x$ from Galactic center to Sun, $y$ along rotation and $z$ north.
+Our illustrative field, in consistent units, is
+$\mathbf{g}=-v_c^2(x,y,0)/(x^2+y^2)-\nu^2(0,0,z)$ with
+$v_c=232\,\kms$, $R_0=8.2\,\kpc$ and $\nu=74\,\kms\,\kpc^{-1}$.
+We adopt these values to set a local scale.
+At small $d$ the signal is $d\,\mathbf{n}^\mathsf{T}
+(\nabla\mathbf{g})\mathbf{n}+O(d^2)$.
+With $u=(t-t_\ast)/D$, $t_\ast$ at BKJD 700 and $A_0=\aunit$, set
+$q=A_0D^2u^2/(2c)=0.0166095\,u^2$ s. The timing model is
+\begin{equation}
+ y_{ijh}=\alpha_{ih}+\beta_{ih}u_{ijh}+
+ q_{ijh}\left[\lambda\,a_i/A_0+\mu_i^2d_i/A_0+
+ \frac{c}{A_0}\frac{\dot P_{i,\rm int}}{P_i}\right]
+ +C_j+B_m u_{ijh}+\mathbf{b}_j\cdot\mathbf{n}_i+\epsilon_{ijh}.
+ \label{eq:model}
+\end{equation}
+Here $h$ indexes primary or secondary eclipse, $m$ instrument and $j$
+observing window. Angles in $\mu_i$ are in radians per second.
+The positive transverse (Shklovskii) term is subtracted before fitting.
+Separate slopes and intercepts protect against differential phase and
+period shifts. They also remove real information.
+
+Let $Z$ contain all fitted nuisance columns, $x$ the field column $qa_i/A_0$,
+and $L L^\mathsf{T}$ the assumed covariance. Tildes denote multiplication
+by $L^{-1}$. With $M=I-\widetilde Z\widetilde Z^+$, the conditional estimate
+and Fisher information are
+\begin{equation}
+ \widehat\lambda=\frac{\widetilde x^\mathsf{T}M\widetilde y}
+ {\widetilde x^\mathsf{T}M\widetilde x},\qquad
+ {\cal I}=\|M\widetilde x\|^2,\qquad \sigma_{\rm formal}={\cal I}^{-1/2}.
+ \label{eq:fwl}
+\end{equation}
+A normalized SVD with relative tolerance $10^{-11}$ removes redundant
+columns. A signal in their span has zero information. With only two times
+per clock an affine ephemeris suffices to absorb any shift. With more times,
+the surviving basis is the residual of $t^2$ on $1,t$. For uniform sampling
+over $[0,T]$ this is $t^2-Tt+T^2/6$. Its RMS is $T^2/\sqrt{180}$.
+Quoting the unfitted endpoint would overstate the usable signal.
+
+At synchronous epochs, arbitrary window clocks remove the angular monopole.
+A dipole per epoch also removes the direct solar reflex. A term that changes
+with distance at fixed direction can survive. With fully flexible errors
+for every distinct sightline and time, no such guarantee remains.
+
+The distinction is measurable in the design. Assign each star its own
+quadratic response. On replacing each observation time by a common time
+in its window, the projected 14-column matrix has rank 10 at relative
+tolerance $10^{-9}$. The lost modes are the monopole and the three dipoles.
+At the actual time moments the numerical rank is 14. For a constant
+acceleration pattern the retained information fraction is just
+$7.5\times10^{-7}$, and for the projected solar acceleration it is
+$6.6\times10^{-7}$. These small residuals rely on the assumed constancy of
+the errors within a window. A freely varying common error at each
+distinct event time can interpolate all the data.
+
+The calibrated field has a residualized norm of $0.000941$ in units
+of the timing error. For comparison, treating the same geometry as
+exactly synchronous gives $0.000944$. In both cases the largest
+usable variation is across distances and directions within a window.
+\clearpage
+
+\section{Matched sample and selection}
+We joined the 2,920-row KEBC export \cite{kirk} and the 4,584-row TESS
+catalog export \cite{prsa} by position and period. Use angular separation
+below $2$ arcsec, $|P_{\rm K}/P_{\rm T}-1|<0.002$ and KEBC morphology in
+$[0,0.5)$. These are detached candidates. There are 72 unique matches.
+Six lack a Gaia DR2 parallax in \cite{berger} and eight more fail parallax
+signal-to-noise of ten or RUWE below 1.4. We require positive measured
+widths and depths for both eclipses and TESS polyfit phase separation in
+$(0.49,0.51)$, removing 18 and 19 respectively. The remaining 21 include
+only one system above 15 days. This differs from the long-period population
+favored in \cite{chak}.
+
+For $\varpi$ in mas and $d$ in kpc the adopted posterior is
+\begin{equation}
+ p(d\mid\varpi)\propto d^2 e^{-d/1.35}
+ \exp\left[-\frac{(\varpi-z_0-1/d)^2}{2(\sigma_\varpi^2+0.020^2)}\right],
+ \quad d>0.
+\end{equation}
+We set $z_0=0$ in the baseline and vary it in sensitivity tests. We require
+95\% bin probability on one side of 0.75 kpc and nonoverlapping central
+95\% intervals within each pair. For identical sector lists and separation
+$\theta\leq3.5^\circ$ we maximize disjoint pair count, then minimize
+$\theta/{\rm deg}+0.5|\Delta\ln P|+0.25|\Delta K_p|$. We retain the
+original pairing and evaluate the field with Gaia DR3 \cite{gaia,lind}.
+We propagated the DR3 positions back to J2000 with $\mu_{\alpha*}$ and
+$\mu_\delta$ for comparison to the TIC coordinates.
+\fig{geometry}{The seven pairs in the locked order. Lines in panel a join the
+members. Thick segments show the central 68\% distance intervals. Pair 1
+moves into one bin under DR3 while retaining distance order. Panel b uses
+an initially known ephemeris. Proper motion can outweigh the field.}
+\noindent
+All 14 also pass the independent KEBC separation screen in the appendix. The farther member has the longer period in all seven pairs. Among the
+13 allowed edges, even the best seven-pair assignment has at least six
+with that ordering. Thus the sign of an intrinsic period trend matters.
+The phase cut mainly constrains $e\cos\omega$.
+From the two tabulated eccentricity components in \cite{wind}, four of
+the 14 exceed $e=0.01$. Eight would fail the individual 0.1 s
+quadrupole screen. Only pair 5 survives intact, including the known
+planet host Kepler-35. These are checks on the frozen sample.
+\clearpage
+\input{outcomes}
+\input{references}
+\end{document}

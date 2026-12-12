@@ -1,0 +1,113 @@
+\section{Reconstructing the contaminant and timing screens}
+Put $n=2\pi/P$, $n^2 a_{\rm bin}^3=G(M_1+M_2)$, $X=1-e^2$,
+$H=e\cos\omega/(1+e\sin\omega)^3$. For each component let
+$r_i=R_i/a_{\rm bin}$ and $j\ne i$. With a common reduced quality
+factor $Q'$ and Love number $k_2$, define
+\begin{align}
+ U&=\sum_i (M_j/M_i)r_i^5,\qquad
+ V=\sum_i [(M_1+M_2)/M_i]r_i^5(\Omega_i/n)^2,\\
+ W_t&=\tfrac{15}{8} k_2 U(8+12e^2+e^4)X^{-5},
+ \qquad W_r=k_2 V X^{-2}.
+\end{align}
+Evaluating the separate contributions in Eqs.~4--10 of \cite{chak}
+gives the following period derivatives, each multiplied by $D^2/(2P)$
+to obtain seconds per ten-year baseline,
+\begin{align}
+ \dot P_{\rm decay}&=-27\pi U/(2Q'),&
+ \dot P_{\rm GR}&=36\pi H X^{-1/2}(n a_{\rm bin}/c)^4,\\
+ \dot P_{\rm quad,t}&=4\pi H X^{3/2} W_t^2,&
+ \dot P_{\rm quad,r}&=4\pi H X^{3/2} W_r^2 .
+\end{align}
+For solar twins with $e=0.01$, $\omega=0$, $k_2=0.16$, $Q'=10^6$
+and $P=10$ d, the asynchronous decay envelope gives $-0.542$ s.
+Its absolute value scales as $P^{-13/3}$ and crosses 0.1 s at 14.77 d.
+For $Q'=10^4$ and $10^7$ the crossings are 42.74 and 8.68 d.
+The qualitative long-period preference follows, although 30 d at
+$10^4$ is insufficient under these assumptions. The rotational
+calculation separately assumes aligned synchronous spins.
+
+We joined all 728 systems in \cite{wind} by KIC, excluding 10287248
+and 11455484 for nonpositive primary radii. We use the table 2 medians of
+$P,e\sin\omega,e\cos\omega$ and table 3 stellar parameters. The count
+with $|\Delta t_{\rm quad,t}|<0.1$ s is 372 of 726, or 334 after
+removing table 5 timing-variation candidates. Substituting the table 4
+maximum-likelihood orbits gives 377. Requiring both conjunctions gives
+354 and maximizing the term over orientation at fixed $e$ gives 298.
+Assuming prograde aligned precession and squaring the sum of all three
+apsidal rates gives 342. These alternative calculations do not recover
+the reported 230 or establish which systems are physically clean.
+
+The KEBC cut $0\leq{\rm morph}<0.5$ leaves 1,408 of 2,920 rows.
+Requiring $0.49<{\rm sep}<0.51$ leaves 425, including all 14 field
+targets. For an ingress lasting one quarter of the catalog primary width,
+the long-cadence lower noise envelope of \cite{jenkins} gives 73 of 424
+with single-event error at most one second. One magnitude is missing.
+Changing the fraction to 0.10 or 0.45 gives 106 or 47. At 400 ppm
+the quarter-width count is zero, rising to 289 with independent stacking
+over 1,470 d at 90\% duty. The numerical proximity to 70 under one
+scenario cannot verify the original visual screening or the claim
+about the fraction below 0.5 s. KIC 4144236 has no reported secondary in
+this export. We evaluate its primary separately.
+
+\clearpage
+\input{plots}
+\input{sampling}
+\section{Companions and the distance test}\label{sec:ltte}
+For KIC 3335816 we use $P_2=6088$ d, $e_2=0.47$, $a_{\rm AB}\sin i_2=
+325R_\odot$, $\omega_2=317^\circ$, and pericenter BJD 2454950
+from the uncertain solutions of \cite{triples}. Solving for eccentric
+anomaly $E$ at each event, we subtract the signed geometric delay
+\begin{equation}
+ -\frac{a_{\rm AB}\sin i_2}{c}
+ \left[(\cos E-e_2)\sin\omega_2+\sqrt{1-e_2^2}\sin E\cos\omega_2\right].
+\end{equation}
+The intercept is free by eclipse kind. This corresponds to a radial
+factor $1-e_2^2$ in the true-anomaly formula. Using $(1-e_2)^2$
+as printed in the v1 source instead gives 422 s primary median
+absolute error. The comparison uses rounded elements and omits
+dynamical perturbations.
+
+The synthetic planet population in \cite{chak} does not specify
+all joint mass, orbit, phase and noise distributions needed to
+regenerate its histogram. We tested geometric delays at the actual
+event times in 4,096 synthetic populations. We set the binary mass to
+$M=2M_\odot$ and take circular, edge-on orbits. A planet of mass $m$
+and period $P_p$ gives the following light-time semiamplitude,
+\begin{equation}
+ A_p=\frac{m}{(M+m)c}
+ \left[\frac{G(M+m)P_p^2}{4\pi^2}\right]^{1/3}.
+\end{equation}
+Independent log-uniform masses range from 0.05 to one Jupiter mass.
+Periods are log-uniform from the larger of 120 days and six binary
+periods to three years. Phases are uniform. The median individual
+amplitude is 0.067 s. We omit dynamical interactions and impose no
+orbital stability cut.
+
+For a unit response vector $h$ in the original window space, each
+event $r$ in a window with $N_j$ members receives weight $h_j/N_j$.
+We apply these weights directly to the sum of sinusoids at the observed
+times. Positions, periods, membership and measurement uncertainties
+of the binary sample stay fixed. Each star draws a multiplicity
+independently, with the two alternatives equally probable.
+
+\begin{center}\small
+\captionof{table}{Perturbation of the field estimate from the simulated
+companions alone. Columns describe the RMS signed change and quantiles
+of its magnitude. The formal measurement error is 1,062 field units.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Planets per binary & RMS & Median absolute & 95th percentile\\
+\midrule
+Zero or one & 29.80 & 12.20 & 64.18\\
+Zero or three & 51.83 & 26.75 & 109.30\\
+One or three & 60.33 & 35.25 & 122.58\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The companion shifts are smaller than the current statistical error
+and often larger than the predicted field. In the zero-or-three
+calculation, 97.5\% of realizations exceed one model unit in magnitude.
+The same window function can project very long orbital arcs almost
+entirely onto curvature. A population histogram does not exclude
+an individual partial orbit. The frequencies here are conditional on
+the illustrative populations and cannot measure occurrence rates.

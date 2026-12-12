@@ -1,0 +1,402 @@
+
+\section{Two timing measurements per eclipse}
+We use the detrended KEBC series and the TESS EB light curves
+\cite{kirk,prsa}. We assume barycentric dynamical time (TDB) at mid-exposure,
+with origins BJD 2454833 for BKJD and 2457000 for BTJD. The KEBC time column
+has origin 2400000. We subtract 54833. A TESS time therefore maps to
+BKJD by adding 2167. The time conventions are supported by archive
+documentation \cite{clock,kclock}. These conversions cannot independently
+validate every timestamp, quality mask or exposure weight in a derived
+product.
+
+We use fixed 90-day \kep{} windows from BKJD 120 and 27-day TESS windows
+from BTJD 1683, allowing gaps. Within 88 overlapping TESS pair windows we
+select the shortest common cadence and provider. Accepted events use
+TESS-SPOC and QLP at 1800, 600 or 200 s. We use these spacings and
+1765.5 s for \kep{} as rectangular integration lengths. Dead time, finite
+readout, barycentric smearing and intra-exposure reweighting remain
+approximations. Nonfinite or nonpositive flux is dropped. Erroneous
+flux errors are replaced by a robust difference scatter.
+
+Cycles are assigned using the KEBC primary and the TESS separation.
+KIC 6891512 has a half-cycle label interchange. For catalog epoch and
+period errors $\sigma_E,\sigma_P$, the largest nominal
+$\sqrt{\sigma_E^2+N^2\sigma_P^2}/P$ at BKJD 6000 is 0.0123 cycle,
+ignoring covariance and evolution. That is a linear consistency check.
+We shifted all TESS cycle numbers by $+1$ or $-1$ and refitted
+polynomials in cycle number, carrying window means of each power.
+All 52 connected star, type and method combinations favor the original
+count for degrees one to three. Even the smallest cubic increase in
+nominal $\chi^2$ exceeds $10^7$. This comparison assumes a single
+smooth orbit. For a polynomial of degree $k$, a cycle relabeling
+changes the polynomial by degree at most $k-1$. Free mission
+terms through that order absorb the shift exactly. A missing integer
+cycle changes the inferred fractional period by about $1/N$.
+Dense intermediate coverage is needed if the clock tie is uncertain.
+
+\subsection{Shape and reflection}
+Let $w$ be the larger of 1.15 times the polyfit duration and 7.4
+\kep{} cadences. We extract $\pm1.35w$ around each prediction and estimate
+a robust linear baseline using $|t-t_{\rm calc}|>0.85w$. Both wings and
+out-of-eclipse samples are required. Method A trains a symmetric, regularized
+20-knot linear spline $f$ separately for each star and eclipse type on
+\kep{} times before BKJD 700. The spline basis is integrated analytically
+in training and evaluated at the target exposure $I$. With $v=t-t_{\rm calc}$
+we fit
+\begin{equation}
+ F(v)=a+bv-\frac{\delta}{I}\int_{-I/2}^{I/2}
+ f\!\left(\frac{v-\Delta+s}{w}\right)ds .
+\end{equation}
+The timing shift $\Delta$ profiles out $a,b,\delta$. A second fit limits
+outlier influence. We project the time derivative off the fitted baseline
+and depth, allowing three lags of score autocorrelation with a white
+noise floor.
+
+Method B minimizes squared differences between the baseline-corrected flux
+at $v$ and linearly interpolated flux at $2\Delta-v$ within the wings.
+A centered exposure preserves reflection symmetry. The error uses the
+local derivative and a factor $\sqrt{2}$ for duplicated comparisons.
+This independent estimator uses no learned shape. It shares data, windows
+and the symmetry assumption with A. Both must pass the coverage, gap,
+depth and boundary checks.
+\clearpage
+
+\section{What was observed}
+\begin{center}\small
+\captionof{table}{Accepted events before requiring both members in a window.
+Formal errors and the absolute disagreement between estimators are medians in seconds.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Mission & Primary & Secondary & $\sigma_A$ & $\sigma_B$ & $|A-B|$\\
+\midrule
+\kep{} & 3614 & 3618 & 6.86 & 21.87 & 1.95\\
+TESS & 630 & 635 & 17.96 & 11.10 & 3.20\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Of 9,021 extracted events, 461 failed coverage, 58 shape or depth and
+five the reflection gap check. Empty gaps supplied no measurements.
+The 8,497 timings form 775 window means, of which 728 (8,219 events)
+have a counterpart of the same kind. We apply identical arithmetic means
+to timings and design columns, including $\overline{u^2}$ in the quadratic
+term. With $n$ eclipses in a window we use
+\begin{equation}
+ s_{\rm win}^2=(1\,{\rm s})^2+
+ n^{-1}\max\left(\overline{s_{\rm event}^2},\,{\rm Var}_{\rm sample}(\Delta)\right),
+\end{equation}
+taking only the formal term inside the maximum for a singleton.
+The join by eclipse type is important. The two timing sequences can
+respond quite differently to changes in surface brightness or apsidal phase.
+
+\fig{timing_checks}{Observed eclipse times from method A with formal window
+errors. Each panel has its own scale. The top system has reported spot
+activity \cite{spots}. The bottom system hosts a confirmed circumbinary
+planet \cite{welsh}. The two missions are separated by a long gap.}
+
+\noindent
+Selection depends on timing stability. No TESS event of KIC 3335816 passed
+the joint timing cuts. In a separate post-reveal search, a widened fit
+found 44 displaced candidates roughly 3,286--6,331 s from prediction.
+Including them changes the field fit from $+39{,}041$ to $-3{,}153$
+and worsens its residuals. These candidates cannot repair the locked
+sample. The result illustrates how displacement can censor the most
+variable systems.
+\clearpage
+
+\section{Fits and identifiability}
+For each binary we first fit a common quadratic after separate affine
+ephemerides. If $\widehat b_i$ and $s_i$ are these estimates and errors
+in units of $A_0$ after transverse correction and $g_i=a_i/A_0$, the
+independent estimate is $\sum_i g_i\widehat b_i/s_i^2$ divided by
+$\sum_i g_i^2/s_i^2$. It equals the joint fit with ephemerides alone.
+Next we add shared calibration. A third estimator forms a matrix $D_p$
+with one $+1$ and one $-1$ per disjoint far-minus-near contrast. We fit
+$D_py,D_px,D_pZ$ with covariance $D_pLL^\mathsf{T}D_p^\mathsf{T}$.
+Asynchronous overlaps cancel shared offsets but require all transformed
+ephemeris and direction columns.
+\begin{center}\small
+\captionof{table}{Conditional fits. The field multiplier is one for the benchmark.
+The information fraction uses the unprojected column in each data space.
+Formal errors omit excess residual variance and source evolution.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & $\widehat\lambda$ & $\sigma$ & $\chi^2/{\rm dof}$ & $\mathcal{I}/\mathcal{I}_0$\\
+\midrule
+Ephemerides only & 9924 & 330 & 43035/671 & 0.2034\\
+Add window clocks & $-3938$ & 800 & 28524/638 & 0.0345\\
+Add instrument slopes & $-3861$ & 800 & 28516/637 & 0.0345\\
+Add window dipoles (joint A) & 39041 & 1062 & 12833/544 & 0.0196\\
+Add quadrupolar sky terms & 12443 & 2262 & 2352/399 & 0.0043\\
+Joint B & 36484 & 1422 & 8867/544 & 0.0074\\
+Matched, through slopes & 11453 & 981 & 12964/320 & 0.1876\\
+Matched, through dipoles & $-24273$ & 2069 & 3137/227 & 0.0422\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The 1.96\% raw fraction depends on the reference epoch. Moving that
+epoch adds only affine terms to the signal, leaving both projected
+information values unchanged. Relative to ephemerides alone the joint
+fit retains $(329.52/1062.34)^2=9.62\%$.
+A distance slope fitted directly with $x_i=q_i d_i$ gives
+$-10{,}918\pm334$ in $A_0/\kpc$ (formal), with a pair jackknife scale
+of $8{,}927$. Residual rescaling alone gives $1{,}640$.
+Fitting this column alongside the benchmark leaves just
+0.85\% of its remaining information. The data scarcely distinguish
+these spatial laws. A two-component planar and vertical fit has coefficient
+correlation magnitude 0.86. The six local symmetric gradient components
+have condition number 911 after projection.
+
+\subsection{An exact failure of identification}
+Define $Q_{ri}=q_r\,{\bf1}_{i(r)=i}$. Then $x=Qg$. For any real $\eta$,
+\begin{equation}
+ \lambda\mapsto\lambda+\eta,\qquad
+ \frac{\dot P_{i,{\rm int}}}{P_i}\mapsto
+ \frac{\dot P_{i,{\rm int}}}{P_i}-\eta\,\frac{a_i}{c}
+\end{equation}
+preserves every predicted time of both kinds. This also holds after
+any linear contrasts. Free source quadratics give zero information for
+$\lambda$. A population fit needs conditional mean independence along
+the projected field and a justified distribution of remaining curvature.
+A common change in the primary and secondary times cannot establish
+that condition.
+\clearpage
+
+\section{Locked predictions and uncertainty}
+The sample, selection and failure criteria, code, early fits and
+conditional forecasts were committed before using the matched TESS
+fluxes at BTJD $\geq2000$. Development controls included KIC 6131659
+and early Kepler-34. Later Kepler-34 flux from BKJD 1100 was also
+reserved. This is a retrospective split with public ephemerides, with
+no claim of external preregistration. The design forecast used 400 ppm
+for \kep{} and 1800 ppm at 120 s for TESS, scaling as $I^{-1/2}$, plus
+the window allowance. It predicted 780 shared means and
+$\sigma_\lambda=414$ over 15.34 years.
+
+For early and late blocks $E,L$, let $B$ map early data to a weighted
+least-squares solution for nuisance coefficients and let the columns
+of $N$ span $\ker Z_E$. Using the frozen map, the late test fits
+\begin{align}
+ r_L&=y_L-Z_LB y_E,\qquad x_{L|E}=x_L-Z_LB x_E,\\
+ S&=C_L+Z_LB C_E B^\mathsf{T} Z_L^\mathsf{T},\qquad C_j=L_jL_j^\mathsf{T}.
+\end{align}
+We project off $Z_LN$ with metric $S^{-1}$, removing dependence on
+the early coefficient convention. We evaluate the design at accepted
+times and use the observed scatter, so the score tests a conditional
+noise model. The 486 early means match the lock. Of 290 predicted late
+means, 242 survive. Late calibration has rank 54. The null gives
+$\chi^2=7742.5$ for 188 contrasts. Even the best single field coefficient
+leaves $\chi^2>6400$ for 187 degrees of freedom. Early and incremental
+information add to the joint information to better than the prespecified
+relative tolerance $2\times10^{-5}$. The white model fails its test.
+
+\begin{center}\small
+\captionof{table}{Uncertainty in units of the benchmark multiplier.
+Only the first three entries add in quadrature. The remaining rows
+show alternative assumptions or diagnostics.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Source or diagnostic & Scale\\
+\midrule
+Propagated event errors & 853\\
+Excess within-window scatter & 485\\
+One second per window & 407\\
+\midrule
+Combined formal error & 1062\\
+Formal error rescaled by residual scatter & 5160\\
+Leave-one-pair-out jackknife & 32031\\
+Astrometric response at unit amplitude, including transverse term & 0.027\\
+Unrestricted intrinsic period derivatives & Unbounded\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The jackknife uses $\sqrt{6/7\sum_i(\widehat\lambda_{-i}-
+\overline{\widehat\lambda_{-i}})^2}$. Deleting pair 2 alone gives
+6,855. Shared clocks couple the pairs and seven deletions cannot
+calibrate tail probabilities. The reported scales cannot be interpreted as confidence limits on the field.
+
+For scale, a 3.8 s mission step, a mission-specific linear ramp and
+a window dipole each change the projected estimate by less than
+$10^{-5}$ in exact synthetic tests. A 1 s step inside a window near
+the 2012 leap second instead shifts it by $-55.3$. This is a stress
+test of an omitted discontinuity, not evidence that this step remains
+in the archive. A position error $\delta\theta$ can shift the annual
+barycentric correction by as much as $(1\,{\rm au}/c)\delta\theta$.
+Using the measured proper motions without propagating from J2000
+would allow 2.75 ms here, comparable with the signal in some pairs.
+\clearpage
+
+\section{Controls for timing and astrophysical contamination}
+\subsection{A check against published eclipses}
+We compared 93 dates with supplementary tables 6 and 7 of \cite{welsh}
+after the lock, matching by time within 0.05 day. These are independent
+reductions of overlapping photons. Across the two estimators, Kepler-34
+and Kepler-35, and the two eclipse types, our median times are 60.34--66.40 s
+later. During the relevant quarters an old UTC versus TDB convention
+could contribute about 66.184 s \cite{kclock}. Subtracting that constant
+as a diagnostic leaves group medians of $-5.84$ to $+0.21$ s. We did not
+verify that this is the sole origin of the offsets or use it to calibrate
+the experiment. Two \kep{} series for Kepler-34 give method A primary
+and secondary median offsets of 0.17 and 0.60 s on 43 and 44 shared events.
+
+KIC 6131659, observed under GO-17505, gives 67 \kep{} primary times with
+1.48 times the median absolute residual of 0.70 s about a line.
+Thirteen TESS primary times have a median displacement of 20.84 s
+from that extrapolation and robust scatter of 15.49 s. Its Gaia DR3
+renormalized unit weight error (RUWE) is 16.05. For KIC 4144236 it is
+11.58. These distances require independent scrutiny.
+
+\subsection{Checks on the fitted spatial pattern}
+Primary and secondary subsets give $39{,}840\pm1{,}317$ and
+$28{,}682\pm1{,}936$ (formal). A simultaneous opposite-sign template gives
+$-838\pm348$ with the common field retained. Spot asymmetries can shift
+timings \cite{tran,spots,fl}. Apsidal changes often move the two eclipses
+in opposite directions. Light travel from a distant companion and secular
+orbital evolution can move them together. Pair 5 includes Kepler-35.
+Removing pairs 1, 2 and 5 leaves $8{,}837\pm1{,}600$, still with
+$\chi^2=3427$ for 258 degrees of freedom.
+
+The \kep{} and TESS fits separately give $+97{,}745$ and $-111{,}121$
+with formal errors 6,450 and 33,902. Using the corrected rather than
+detrended \kep{} column gives 37,028. Of 128 assignments swapping
+distances within the seven pairs, 41 have at least the observed absolute
+standardized score. These assignments hold the transverse subtraction
+fixed. The distances are not exchangeable under period-dependent
+evolution. Projecting out a quadratic proportional to $\log P$ costs
+83\% of the remaining information. Adding both that term and a solar-star
+tidal-decay proxy leaves 13\%.
+
+We repeated the astrometric calculation with DR2, different distance
+priors and parallax shifts of $\pm0.030$ mas. The latter give 36,992
+and 41,120. In 4,096 draws we approximated the distance posteriors by
+Gaussians with half the 16--84 percentile widths, perturbed the two
+proper motions independently and added a shared 0.020 mas zero-point
+perturbation. At fixed estimator weights the field response and transverse
+correction have standard deviations 0.035 and 0.054. Their covariance
+matters. This exercise omits unresolved photocenter motion and Gaia
+cross-parameter covariances.
+
+\subsection{A published explanation for the missing timings}
+KIC 3335816 has a very uncertain light travel time solution in
+\cite{triples}. The published inner period, 7.422096 d, differs
+from the KEBC 7.4220063 d by 7.75 s per orbit. Replacing only the
+period reduces the median absolute TESS displacement in our wider
+primary search from 4,950 to 652 s after fixing the epoch on
+\kep{} data. The projected elliptical orbit in Appendix~\ref{sec:ltte}
+reduces it to 47 s, and the secondary discrepancy falls from 4,434
+to 72 s. The orbital solution uses overlapping observations. This
+diagnosis cannot independently establish the orbit or validate a
+Galactic measurement.
+\clearpage
+
+\section{Blind additions and false positives}
+Only the measured data enter the preceding field fits. We used masked
+assignments from committed random seeds, stored estimates before
+revealing cases, and separated all simulations from the observations.
+This is analyst masking. An independent team did not hold the key.
+The first three tests address timing, flux and error calibration.
+
+\paragraph{Timing transfer.}
+At 92 real Kepler-34 eclipse windows the pilot imposed
+$-0.547 A_0$, a shared 3.8 s step at BKJD 900 and affine offsets.
+The maximum delay falls from 1.368 to 0.230 ms after ephemeris fitting.
+Ignoring the step gives $+911 A_0$. Fitting it recovers the input.
+An artificial simultaneous reference cancels each free common time
+offset, with formal $\sigma=6734 A_0$ for the difference.
+Separately, among eight masked additions to the 728 real means,
+method A recovers the signed unit change $-1$ and the clock-only
+change zero within $10^{-5}$. Source quadratics with no Galactic
+addition give exactly the same $-1$. A long-period companion plus an
+antisymmetric shape term gives $-3036$. The test reports changes from
+the same base data, so the common noise cancels. The best of the ten
+proposed extra Kepler-34 reference epochs is nominal cycle 357 at
+BJD 2464902.82649 in 2036. Simultaneous one-second timing of an
+eclipse and reference would give $306 A_0$. With a private clock the
+original $6734 A_0$ remains. This date needs a new dynamical ephemeris
+before use.
+
+\paragraph{Photometric transfer.}
+On 217 usable integrated events of Kepler-34 and KIC 6131659, we shifted
+the observed fluxes at fixed sampling times by piecewise cubic Hermite
+interpolation. With an injected $+1$ relative to an identically shifted
+clock-only run, A and B give $+0.916$ and $+0.938$. The clock-only run
+itself leaks $+170$ and $+58$ units relative to the original data.
+Interpolating noisy, undersampled flux fails the pure clock control.
+In a second masked test we translated the timestamps of each full
+eclipse, preserving the measured fluxes. With the ephemerides and step
+refitted, the changes for $-1$ were $-1.0040$ and $-0.99999$, and for
+the step alone $-0.00137$ and $1.2\times10^{-7}$. This tests translation
+of real windows. It cannot establish the absolute accuracy of their clocks.
+
+\paragraph{Calibration.}
+The first 2,048-draw stress test randomized window variances without the
+formal event floor. Its white-noise 95\% coverage is only 52.2\%.
+We retain that result as a warning about small groups. In a supplemental
+test, 96 sets of variance draws each share 64 Gaussian simulations. With
+fixed errors coverage is 95.4\%. Refitting with the actual formal floor
+gives 94.2\% and no five-sigma flags in 6,144 trials, unchanged by modeled
+clock and dipole additions. At unit signal none exceeds five sigma.
+
+Adding source curvature with Gaussian width $1000A_0$, sinusoidal
+light time with amplitude uniform on 0--40 s and log-uniform period
+5--120 yr, plus a 7 s opposite-sign term of period 0.58 yr sharing its
+phase gives 13.9\% coverage and 65.5\% false five-sigma flags.
+The 95th percentile absolute error rises from 2,189 to 26,246.
+These are stress populations at fixed selection. Their occurrence rates
+are unknown.
+\clearpage
+
+\input{survey}
+\input{forward}
+\input{moment}
+\input{covariance}
+\section{Which new observations help?}
+For each year from 2027 through 2036 we choose the predicted primary
+and secondary nearest 15 July for every target. A network supplies
+$2.7w$ per eclipse. We add a new instrument slope and one clock offset
+and dipole per campaign. We project those columns and recompute
+Eq.~\eqref{eq:fwl} for each of the ten single campaigns and all
+$\binom{10}{4}=210$ four-campaign subsets.
+
+\fig{schedule}{Formal error of the field multiplier assuming one second
+per new eclipse. The right panel orders the equal-cost schedules by error.
+Each schedule uses 112 visits and 1,643 hours. The comparison uses the
+same historical data and nuisance columns.}
+
+\noindent
+One campaign in 2036 is most informative ($\sigma_\lambda=235$).
+The optimum four campaigns, 2027, 2028, 2035 and 2036, give 59.68
+versus 67.50 for 2027, 2030, 2033 and 2036. Enforcing nonoverlap
+with at least an hour between visits gives 60.12 versus 68.56, a
+12.3\% reduction with the same years. The optimum depends on precision.
+At 10 s it moves to 2027, 2034, 2035 and 2036. These are nominal
+barycentric appointments. Visibility, observatory time conversion, gaps,
+ephemeris updates and instrument availability require separate planning.
+
+\paragraph{Clock and sky.}
+A private offset for a single new datum consumes all its information.
+Simultaneous observations of the same events on calibrated independent
+clocks, repeated between missions, can estimate offsets and rates.
+Multiple widely separated directions per visit and matched distances
+within each direction are needed to calibrate sky terms. An arbitrary
+time error for each target is unconstrained by timing that target alone.
+
+\paragraph{Stars and companions.}
+Dense coverage across gaps tests cycle counts. Multicolor profiles, both
+minima, rotation periods and spectral diagnostics constrain spots, spin,
+eccentricity and precession. Spectroscopy, astrometry and baselines covering
+a companion orbit can reveal curvature beyond a parabola. Accurate
+distances and proper motions constrain the transverse term. An independent
+systemic velocity trend probes center-of-mass acceleration but still
+includes companion forces. Independent constraints on intrinsic
+$\dot P$, or a validated population with period and activity balanced
+across distance, are essential. Timing alone cannot break the exact
+quadratic degeneracy. We find no credible detection.
+\clearpage
+
+\input{calendar}
+\input{pairtests}
+\input{physical_limits}
+\input{astrometry}
+\input{conclusion}
+\appendix
+\input{forecast_audit}

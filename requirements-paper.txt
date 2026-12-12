@@ -1,0 +1,4 @@
+# Additional packages for the optional original figure readout, own figures and PDF checks.
+reportlab==4.4.9
+Pillow==13.0.0
+pypdf==6.21.4

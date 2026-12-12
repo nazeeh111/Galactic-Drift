@@ -1,0 +1,60 @@
+\section{Moving the eclipse through the exposures}\label{sec:forward}
+A timestamp error translates all samples of a fixed event. A physical
+delay moves the eclipse relative to those samples. To separate the
+operations, let $\bar F$ be the profile averaged over the exposure.
+For physical delay $\delta$ and clock error $C$ we supply to each fit
+\begin{equation}
+ t'_j=t_j+C,\qquad
+ f'_j=f_j+\bar F(t_j-\delta)-\bar F(t_j).
+\end{equation}
+This preserves noise at the original cadence. We fit a constant-speed
+uniform-disk overlap to each of the 28 early integrated optical shapes,
+allowing width, radius ratio, impact parameter and depth to vary.
+We anchor its shift and amplitude to the measured event and apply
+13-point Gauss--Legendre quadrature at the recorded exposure length.
+The calibration shares information with A. It is a plausible perturbation
+of each observed eclipse, with no claim that the assumed disk geometry
+is correct.
+
+A new commitment concealed six cases and the drift sign. All 8,480
+retained event windows survived. The 724 matched means use 8,200 events.
+We required an absolute response within 0.02 for zero input and within
+10\% for nonzero physical input. Both blanks give zero.
+\begin{center}\small
+\captionof{table}{Changes relative to the unmodified survey in field
+units. Every listed case contains a shared clock. The last two have
+zero Galactic input. Clock responses have magnitude below $10^{-6}$.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Fixed weights} & \multicolumn{2}{c}{Refitted weights}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Perturbation & A & B & A & B\\
+\midrule
+Clock only & 0 & 0 & 0 & 0\\
+Field $+1$ & 0.978 & $-0.801$ & 1.001 & $-0.812$\\
+Field $+1000$ & 999.1 & 3403.6 & 998.5 & 4972.2\\
+Period-dependent curvature & $-336$ & 36 & $-333$ & 83\\
+Companion and spots & 14405 & 11653 & 14851 & 11763\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The log-period term has one second RMS at a decade. A 25 s, 40-year
+sinusoid and a localized disturbance at 0.3\% of eclipse depth share
+an initial phase. The disturbance oscillates on a 0.58-year period
+with opposite signs for the two eclipses.
+
+\paragraph{Why the sign can reverse.}
+With exhaustive reflection the unit response is $-0.817$ at fixed
+weights and $-0.832$ when reweighted.
+The 1,183 TESS events contribute $-1.817$ units of error, including
+$-1.674$ from the 505 events at 200 s. Restricting each perturbed
+minimum to its original interpolation interval reproduces every TESS
+shift to $1\,\mu$s. Within an interval, if $r_i$ are the new reflection
+residuals at the old solution and $m_i$ their interpolated flux slopes,
+the step is $\sum_i m_i r_i/(2\sum_i m_i^2)$, clipped to the interval.
+Individual responses vary even without switching minima. The median
+ratio of recovered to input shift is 0.953, but the field estimator
+uses signed weights. Changing the response of a few high-weight groups
+can change its sign. A pure clock test cannot detect this failure.
+\clearpage

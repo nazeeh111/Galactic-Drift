@@ -1,0 +1,58 @@
+\section{Rechecking the external clock evidence}
+The two timing tests of \cite{essen} use different information.
+We read the 12 comparisons marked C in their Table~1, retaining the
+printed signs. We exclude ground-to-ground and noncontemporaneous
+entries. The 12 observations cover eight distinct TIC identifiers.
+With offsets $d_i$ and quoted errors $s_i$ the constant estimate
+and formal uncertainty are
+\begin{equation}
+ \widehat C=\frac{\sum_i d_i/s_i^2}{\sum_i 1/s_i^2},
+ \qquad s_C=\left(\sum_i1/s_i^2\right)^{-1/2}.
+\end{equation}
+Rounded entries yield $5.87\pm2.53$ s, close to $5.8\pm2.5$ s.
+Subtracting 2 s gives 3.87 s without changing the scatter.
+A single common offset with those independent errors gives
+$\chi^2=86.0$ on 11 degrees of freedom. The $30\pm4$ s AW Vel
+measurement by itself receives 40\% of the weight. Together with
+a $-32\pm7$ s RR Nor measurement it contributes 65.7 to $\chi^2$.
+Removing one TIC at a time gives offsets from $-12.04$ to $+11.40$ s.
+
+\begin{center}\small
+\captionof{table}{Conditional offsets in seconds, before applying the
+historical correction. Added scatter is estimated by restricted
+likelihood for separate comparisons or shared within one TIC.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Error prescription & Extra scatter (s) & Offset (s) & Error (s) & $\chi^2$\\
+\midrule
+Quoted & 0 & 5.87 & 2.53 & 86.0\\
+Multiply errors by 2.80 & 0 & 5.87 & 7.07 & 11.0\\
+Extra per observation & 18.56 & $-2.59$ & 6.72 & 10.5\\
+Extra per source & 18.48 & $-4.47$ & 7.66 & 24.5\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These alternatives are illustrative. Ground timing, partial coverage,
+profile differences and underestimated errors can all contribute.
+The scatter cannot be assigned to TESS alone.
+
+\paragraph{Can an ensemble calibrate a constant rate?}
+Let $t_{ij}=T_i+P_i E_{ij}$ in days. For any common dimensionless
+rate $r$, a change to $t'_{ij}=t_{ij}+r(t_{ij}-t_{\rm ref})$ is
+equivalent to $T'_i=(1+r)T_i-r t_{\rm ref}$ and $P'_i=(1+r)P_i$.
+It adds no rank even across many targets. Evaluating the rate on noisy
+measured times instead would also multiply their residuals by $1+r$.
+A change of units scales their errors too.
+
+We demonstrate this on our 630 TESS primaries in 13 binaries. The
+rank stays 26. Adding 0.009 or 0.2--5 s/day at the calculated times
+and refitting all lines changes individual residuals by less than
+$10^{-7}$ s. At the measured times the fractional scatter change
+equals the rate divided by 86,400. This checks the affine model in
+Eq.~6 of \cite{essen}. We cannot recover the origin of their posterior
+width from that symmetry, or reproduce their 405 individual times
+from the offset table.
+The text and the 26 entries of Table~2 agree on the number of
+systems, while its caption says 25. An independently known period,
+calibrated overlap or a non-affine distortion would change the test.
+\clearpage

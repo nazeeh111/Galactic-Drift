@@ -1,0 +1,127 @@
+\section{What four HST visits can constrain}
+We fixed a supplementary sampling forecast for the four executed
+targets before examining additional \kep{} flux. KIC 6131659 was already
+a development control. The other three are outside the original 72-row
+match. For this exercise we use KEBC phase widths and separation,
+the same coverage and timing fits and a separate linear ephemeris per
+eclipse kind. We obtain 202 primary and 199 secondary times, including
+the repeated analysis of the 6131659 control. The visit date identifies
+a primary cycle. No HST flux enters this calculation.
+
+If $z_\ast=(1,u_\ast)$ is the extrapolation vector and $Z_K$ is the
+two-column \kep{} ephemeris design, write
+\begin{align}
+ h_\ast&=z_\ast(Z_K^\mathsf{T} W_K Z_K)^{-1} Z_K^\mathsf{T} W_K,\\
+ x_\ast&=(q_\ast-h_\ast q_K)g_i,\qquad
+ s_\ast^2=\sigma_{\rm new}^2+h_\ast W_K^{-1}h_\ast^\mathsf{T}.
+\end{align}
+The second term propagates the error in the old prediction. Taking
+a difference of two measured dates without projecting the old quadratic
+term would give a different response. The times quoted below are formal
+extrapolation uncertainties at the nearest primary cycle.
+
+\begin{center}\small
+\captionof{table}{Four separate \kep{} reference fits. The block column
+is the jackknife scale for A under deletion of 180-day groups. Signal
+columns are prospective delays from the benchmark and transverse motion.
+The poor astrometry of 6131659 makes its signal especially uncertain.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+KIC & Primaries & A (s) & B (s) & Block (s) & Field (ms) & Transverse (ms)\\
+\midrule
+6131659 & 67 & 2.46 & 3.39 & 3.21 & $-2.15$ & 28.12\\
+9284741 & 52 & 9.17 & 26.77 & 8.15 & $-9.15$ & 1.17\\
+4847832 & 35 & 3.57 & 9.83 & 0.97 & $-5.28$ & 11.39\\
+5986209 & 48 & 35.47 & 33.34 & 17.42 & $-10.24$ & 1.21\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The forecasts based on sampling, 400 ppm and ingress lasting one
+quarter of the adopted width gave 4.07--5.07 s. Actual old predictions
+range more widely. The formal errors are conditional on template
+shape and linear stability. The alternative estimates concern the same
+eclipses and cannot be averaged as independent dates.
+
+With one hypothetical new primary time per target at 0.1 s precision,
+the four differences would give $\sigma_\lambda=499$ for absolute
+clocks under A. A single unknown offset raises this to 1,020. A static
+offset and three direction terms already span these four differences.
+Four free visit offsets do so as well. This zero-information result
+concerns the \emph{incremental contrasts}. It does not rule out
+curvature from the old time series or richer future sampling.
+
+We exported all 518 records from MAST HST Search and matched their
+dataset identifiers exactly. Using each actual start time and exposure
+length we sampled the corresponding optical template, with the KEBC
+depth and a purely illustrative uncertainty of $104\sqrt{120\,{\rm s}/I}$
+ppm. The nonfailed visits comprise 117, 72, 124 and 61 grism exposures
+in the order above. The resulting formal midpoint errors are
+0.34--0.43 s with one baseline and 0.66--1.74 s with orbit and pointing
+offsets. Adding separate slopes in each orbit increases the range to
+1.15--7.25 s. This is a sampling forecast. The exposures cover only
+part of the steep edges in some visits.
+\clearpage
+
+\input{scan_analysis}
+\input{ffi}
+\input{consistency}
+\section{A population floor and a possible new sample}
+Consider a specified population model in which the apparent intrinsic
+accelerations in units of $A_0$ have mean $F\gamma$ and independent
+Gaussian residuals of standard deviation $s_b$. They are drawn once
+per binary. Let $H$ have orthonormal rows spanning the complement of
+the whitened nuisance design, and take $H\widetilde Q=U\,{\rm diag}(\rho_k)
+V^\mathsf T$. Integrating out the residuals gives covariance
+$I+s_b^2H\widetilde Q\widetilde Q^\mathsf T H^\mathsf T$ on contrasts.
+The efficient information is
+\begin{equation}
+ {\cal I}(s_b)=\min_\gamma
+ \sum_k\frac{\rho_k^2}{1+s_b^2\rho_k^2}
+ \left[v_k^\mathsf{T}(g-F\gamma)\right]^2
+ \ \leq\ \frac{\|(I-FF^+)g\|^2}{s_b^2},\quad s_b>0 .
+\end{equation}
+The upper bound corresponds to learning all source curvatures perfectly.
+It therefore applies even if arbitrarily many extra eclipses can be
+obtained on the same stars. A correlated mean parallel to the field
+is a bias that this covariance cannot describe.
+
+\begin{center}\small
+\captionof{table}{Necessary maximum intrinsic scatter for a nominal expected
+five-sigma response at unit field in the ideal limit. The last column is
+the corresponding dispersion of ten-year delays before ephemeris fitting.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Free mean terms & $s_b$ ($A_0$ units) & Delay (ms)\\
+\midrule
+None, known zero & 0.2054 & 3.411\\
+Constant & 0.1073 & 1.782\\
+Constant and $\log P$ & 0.0486 & 0.807\\
+Constant, $\log P$ and dipole & 0.0355 & 0.590\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The scatter limits depend on the assumed population. We have no
+evidence that intrinsic scatter is so small. With zero mean and
+$s_b=100$ the best nonoverlapping four campaigns give
+$\sigma_\lambda=217$. At $s_b=1000$ they give 2,057 and the preferred
+years become 2027, 2028, 2034 and 2036. The source distribution affects
+both the floor and observing strategy.
+
+\paragraph{Recruitment outside the TESS sample.}
+Of the 425 KEBC candidates, 308 have magnitude, a unique Gaia DR3 match
+within two arcseconds after proper-motion propagation, acceptable
+astrometry and secure distance bins. Relaxing historical TESS coverage
+and requiring matched future campaigns, we find 33 disjoint pairs
+within $3.5^\circ$, a factor of 1.25 in period and one Kepler magnitude.
+Only two pairs remain when both periods must exceed 10 days. At 25
+days there is one, KIC 5812701 and 6307537. Their angular separation
+is $0.71^\circ$ and the nominal ten-year differential delay is
+$-2.26$ ms. Physical screening removes even this candidate. KIC 5812701
+is KOI-12, with a transiting planet on a 17.86-day orbit
+\cite{koitwelve,masuda}. The KEBC period of 35.71 days is close to
+twice the planetary period. Excluding this host removes both eligible
+edges at 25 days. There is no surviving pair under the tight cut,
+and the other catalog counts are upper bounds on physical candidates.
+A period ratio and morphology by themselves cannot establish that both
+bodies are stars.
+\clearpage

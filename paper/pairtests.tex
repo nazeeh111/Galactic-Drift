@@ -1,0 +1,58 @@
+\section{Prediction by pair and consequences for scheduling}
+For each locked pair in turn, withhold all of its TESS times, including
+the early sectors. Condition on its \kep{} observations and the complete
+history of the other pairs. Project out any calibration directions
+that this training set leaves unconstrained. We check the conditional
+null statistic independently by differencing the profiled residual
+sums of squares of all and training data under the same covariance.
+This is retrospective cross-validation. The six training sets overlap.
+
+Pair 7 supplies no matched TESS test. For the other six, every original,
+recentered, exhaustive and moment timing reduction rejects the quoted
+noise model at a nominal upper tail of 0.01, even after fitting an
+unrestricted quadratic for each source. This last model cannot measure
+the Galactic coefficient. Its poor predictions show that a parabola
+per source would still be an inadequate description of the residuals.
+
+\begin{center}\small
+\captionof{table}{Conditional $\chi^2$ divided by the number of test
+contrasts. For the correlated model we estimate $\alpha,a,d$ afresh
+on the conditioning data of each fold and hold them fixed in scoring.
+The first two columns of scores use the quoted errors.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{A, quoted errors} & \multicolumn{3}{c}{Correlated errors}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Pair & Rank A/B & Linear & Free curvature & A & B & C\\
+\midrule
+1 & 52 & 138.06 & 50.32 & 2.30 & 2.69 & 1.80\\
+2 & 48 & 86.51 & 20.21 & 0.79 & 0.71 & 25.00\\
+3 & 50 & 47.04 & 15.85 & 1.27 & 13.42 & 1.28\\
+4 & 58 & 4.94 & 3.32 & 0.31 & 0.79 & 0.70\\
+5 & 26 & 14.41 & 7.10 & 0.25 & 0.37 & 0.23\\
+6 & 46 & 16.35 & 5.06 & 0.34 & 0.70 & 0.17\\
+\bottomrule
+\end{tabular*}
+\end{center}
+C has the same ranks except for 40 on pair 6. For A the common
+smooth model is too narrow for pair 1 and too broad for pairs 4--6.
+The nominal upper probability on pair 1 is $3.1\times10^{-7}$.
+Each of the last three has a lower probability below $10^{-4}$.
+This failure in opposite tails is hidden by the whole-season score.
+The probabilities are diagnostics conditional on estimated errors.
+
+\paragraph{If the correlations persist.}
+We recompute all 210 nonoverlapping calendars, keeping independent
+new measurement noise at one second, preserving inter-epoch
+covariance and using the original early A variance fits. We check
+the selected, uniform and single-epoch errors against direct
+whitening and pivoted QR. With only an old-error rescaling the best
+and uniform errors become 102.6 and 108.8. With the smooth and
+opposite-sign terms the same four years give 4,899 versus 4,976,
+a gain of only 1.55\%. The best single epoch remains 2036.
+Under the fitted random curvature alone with rescaling, the best
+single year moves to 2033 and the best four are 2027, 2028, 2034 and
+2036, with an error near 61,600. These calculations compare identical
+time allocations under contrasting extrapolations. The data do not
+validate a ten-year extrapolation of any of the noise laws.
+\clearpage

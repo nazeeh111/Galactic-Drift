@@ -1,0 +1,87 @@
+\subsection{G141 timing results}
+We obtained 2,704 adjacent read differences in 374 usable scans.
+All four nonfailed visits contain a primary eclipse. There were no
+whole-scan rejections under the extraction criteria. Phases of ingress
+and egress fall in different spacecraft orbits, often separated by
+substantial gaps. A fitted offset for each orbit then removes part of
+the depth and time information.
+
+\fig{scans}{Observed WFC3 G141 counts from the fixed central extraction
+in the two scan directions. Each visit is normalized using the median
+outside 0.55 adopted widths from the \kep{} prediction. The dashed
+line is the earlier optical profile scaled to the catalog depth.
+It is independent of the measured infrared flux.}
+
+\noindent
+For HST only, method A shifts the exposure-integrated \kep{} profile,
+allowing a free depth. B fits an even linear spline directly to the
+infrared data, without using the optical profile. The fit uses seven
+free coefficients and a zero outer value at 0.62 adopted widths.
+Both include scan direction, a global slope and separate orbit intercepts.
+We search within 0.20 adopted widths of the prediction. We also integrate
+the overlap of two uniform disks, varying the width, radius ratio,
+impact parameter and empirical depth. This third fit uses a multiplicative
+baseline with a slope and a direction term. The ramp variant adds
+decays on 7,200 s visit and 600 s orbital timescales.
+
+A constant translation of one visit tests whether its fitted time
+follows the change of origin. It cannot distinguish a time error from
+gravity. The scan results depend much more strongly on the chosen shape,
+the light lost outside the aperture and the orbit-dependent baseline
+than the injected millisecond signal.
+\clearpage
+
+\subsection{Stability of the new timings}
+\begin{center}\small
+\captionof{table}{Observed minus calculated HST primary times in seconds,
+relative to the same historical A prediction for each star. Parentheses
+give conditional local errors of the new measurement alone. The two
+asterisks flag multiple minima, one each in visits 02 and 03. No column
+defines an absolute timing standard.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Visit & A & B & Disks, ramp & Disks, orbit offsets\\
+\midrule
+01 & $-22\,(74)$ & $243\,(102)$ & $111\,(31)$ & $-283\,(318)$\\
+02 & $237\,(34)$ & $-2066\,(31)^{*}$ & $2\,(6)$ & $6\,(33)$\\
+03 & $-180\,(34)$ & $-2372\,(89)^{*}$ & $-153\,(9)$ & $-145\,(79)$\\
+05 & $-40\,(32)$ & $-12\,(37)$ & $-15\,(7)$ & $-89\,(50)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For A and B we use the projected derivative and the larger of a
+photon-noise estimate and residual scatter. With the disk model we
+profile the linear baseline and remove the remaining shape directions
+from the time derivative. These local approximations understate the
+uncertainty when the likelihood has other minima. A deletion of individual
+spacecraft orbits gives jackknife scales of 210, 417, 454 and 131 s
+for A, in visit order.
+
+For the development target, switching A to a single global baseline
+moves the estimate from $+237$ to $+59$ s. The unconstrained even spline
+permits widely separated solutions when the orbit intercepts absorb
+changes in the profile. The difference between A and B for this visit
+exceeds half an hour. In visit 03 the two disk prescriptions give
+similar early displacements. The historical prediction, bandpass and
+orbit-dependent shape must be verified before attributing this to a
+physical change in period. The benchmark predicts a displacement of
+only $-0.009$ s there.
+
+In visit 01, 659 of 702 read differences exceed the four-pixel trace
+adjustment limit. The disk fit with exponential terms shifts from
+$+111$ s to $+14$ s on replacing the moving aperture by the cumulative
+extraction. A post hoc reduction with two centering passes and
+15 and seven pixels of additional support gives $+17$ s.
+The residual RMS drops from 5,534 to 976 ppm. For the other visits
+the new centers shift this model by less than 0.5 s. Changing
+the aperture width in visit 03 gives $-152$ to $-143$ s.
+These signs and shifts are conditional on the disk model.
+
+Subtracting the predicted transverse term and allowing one common clock
+offset, the four A contrasts give $\widehat\lambda=-7{,}126$ with
+formal error 8,115 and $\chi^2=46.9$ for two degrees of freedom.
+Switching to B, including both ambiguous fits, gives $+384{,}166$.
+The uniform-disk fit with orbit offsets gives $-16{,}357$ and a formal
+error of 13,345. Free visit offsets give no estimate for any model.
+Even these independent photons cannot support an acceleration detection.
+\clearpage

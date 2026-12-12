@@ -1,0 +1,64 @@
+\section{When the shared-clock test fails}
+We held the 8,497 original event windows, measured fluxes and training
+profiles fixed and refitted all eclipses under six masked changes.
+A clock injection includes a 3.8 s TESS step, a rate of 0.001 s/day,
+window offsets and dipoles. The field injection adds $-x$ to that
+clock. The expected change in the field estimate is thus zero or
+$-1$. The two cases must be judged against the unmodified reduction.
+\begin{center}\small
+\captionof{table}{Change in $\widehat\lambda$ on refitting the survey,
+in field units. The last two rows use a new blind assignment and a
+new clock. Values shown as zero have magnitude below $10^{-6}$.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Fixed weights} & \multicolumn{2}{c}{Refitted weights}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Fit & Method & Clock & Field + clock & Clock & Field + clock\\
+\midrule
+Initial & A & $-0.0055$ & $-1.0052$ & $-0.3885$ & $-1.3881$\\
+Initial & B & $1383.15$ & $1382.15$ & $3079.54$ & $3078.54$\\
+Local & A & 0 & $-1.0000$ & 0 & $-0.99995$\\
+Local & B & 0 & $-1.0000$ & 0 & $-1.00001$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Subtracting the clock-only run from the combined run would give
+almost exactly $-1$ for B at fixed weights and conceal its failure.
+Of 8,219 events in the initial shared bins, 21 have B errors above
+one second, reaching 307 s. Three change their wing or background
+selection. In all 18 others at least one fit missed the global
+minimum. The reflection loss is quadratic between consecutive knots
+$d=(t_i+t_j)/2$ of the reflected interpolation. Checking each interval
+minimum and its endpoints removes the error in those 18. With changing
+masks a residual of up to 4.99 s remains.
+
+\paragraph{New clock experiment.}
+We recentered each event on its observed time span, rounding local
+coordinates to $10\,\mu$s before fitting. We estimated scatter about a
+line within each window, so adding an affine clock term leaves its
+weight invariant. A fresh random assignment included new offsets,
+rates and dipoles. After 17 losses, 8,200 of 8,480 events enter 724
+shared means. Both methods pass the specified tolerance of 0.02 in
+the blank, clock and unit tests. This checks translations on fixed
+support. It leaves window assignment and template errors untested.
+
+The distinction matters for the physical result. At 56 of 8,480
+jointly usable events, local and exhaustive reflection times differ
+by over one second. With common event error proxies, refitting their
+window scatter gives $\widehat\lambda=39{,}121$ and $41{,}727$,
+respectively. Both have $\chi^2>12{,}000$ for 540 degrees of freedom.
+A masked 15 s, 25-year sinusoid with independent phases shifts A by
+$+1{,}274$ and B by $-697$ in the new test. Only the original fit had a withheld
+prediction. Validation of the repair requires untouched data.
+
+\paragraph{Measured data after the repair.}
+Refitting with each reduction's own errors, local A, local B and
+exhaustive B give joint values of $+44{,}081$, $+39{,}338$ and
+$+41{,}959$. The corresponding matched differences give
+$-29{,}318$, $-35{,}084$ and $-29{,}266$. Removing pair 1 to restore
+strict DR3 separation leaves $+24{,}475$ for local A and $\chi^2=5714$
+on 432 degrees of freedom. Adding free clock and dipole rates per
+window to the full local A fit gives $+31{,}431$ with $\chi^2=12{,}198$
+on 419 degrees of freedom. These are descriptive, post-disclosure checks.
+\clearpage

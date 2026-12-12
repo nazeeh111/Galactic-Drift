@@ -1,0 +1,51 @@
+\section{Reading the HST scans}
+The primary forecast for each HST visit is now fixed by the historical
+data. We separately froze the HST observation list and timing forecast
+before using science pixels. We developed the extraction with visit 02,
+then fixed the code before measuring visits 01, 03 and 05. These
+are tests of timing on another spacecraft. They do not supply a new
+measurement of the seven-pair field.
+
+\subsection{Time coordinate}
+For a UTC start and exposure duration $I$, we use the midpoint of the
+accepted integration. We add 69.184 s to convert UTC to terrestrial
+time at these dates and apply the periodic TDB correction. With
+$\mathbf r_\oplus$ the Earth position relative to the SSB and
+$\mathbf r_{\rm H}$ the spacecraft position relative to the geocenter,
+the leading barycentric light time is
+\begin{equation}
+ \Delta_{\rm R}=\frac{\mathbf n\cdot(\mathbf r_\oplus+\mathbf r_{\rm H})}{c}.
+\end{equation}
+We use the proper-motion propagated Gaia position of the star, ERFA for
+the Earth ephemeris and TDB correction, and a cubic spline on five-minute
+geometric state vectors from JPL Horizons for Hubble \cite{eastman,erfa,orbit}.
+The spacecraft term reaches 22.13 ms. Decimating the grid to ten
+minutes and interpolating at intervening interior epochs changes the
+state by at most 0.05 ms in light time. This tests interpolation alone.
+The data do not independently establish absolute WFC3 clock accuracy.
+Finite integration weighting, reference-position errors, smaller
+relativistic terms and detector timing remain relevant at millisecond
+precision.
+
+\subsection{Read-by-read measurement}
+We use the calibrated G141 infrared MULTIACCUM images from MAST, in
+electrons. We omit the first short interval (about 0.278 s), form successive
+read differences and move the nominal midpoint by half the omitted
+duration. The commanded scan length and two pointings predict the trace.
+We locate its center by an intensity moment in detector columns 112--171
+(zero based), allowing four pixels of recentering per difference. Within
+the moving aperture we sum the counts, subtract a background interpolated
+from two adjacent strips, and divide by the total accepted duration.
+Flagged pixels and isolated extreme excursions are replaced by a local
+dispersion-axis median.
+
+We also measure a wider spectral interval, two sub-bands and a fixed
+spatial aperture on the last minus first nonzero read. This matters for
+visit 02, where there is a bright neighboring spectrum. All scan headers
+carry the exposure flag \texttt{INDETERMINATE}. We retain this flag and
+do not infer good pointing from it. We have not derived wavelength-dependent
+flat fields or a physical trapping model from independent calibration data.
+The reductions are exploratory white-light times. A source-dependent
+systematic need not cancel between the two scan directions.
+\clearpage
+\input{scan_results}

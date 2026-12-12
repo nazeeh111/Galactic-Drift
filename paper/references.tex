@@ -1,0 +1,98 @@
+\clearpage
+\section*{Data, code and acknowledgments}
+The \href{https://github.com/nazeeh111/Galactic-Drift}{public repository}
+contains source identifiers, event and rejection tables, the model,
+schedules and an offline replay. The
+\href{https://github.com/nazeeh111/Galactic-Drift/commit/aedc9aff684d03c13299483390783175f28e011f}{sample and forecast lock}
+and separate
+\href{https://github.com/nazeeh111/Galactic-Drift/commit/b799454496d90120724ff46f7621910132264f3f}{timing}
+and \href{https://github.com/nazeeh111/Galactic-Drift/commit/bc47026dd78f4ae430e26095cbb95c2e1b7add5a}{timestamp}
+predictions are part of the
+\href{https://github.com/nazeeh111/Galactic-Drift/blob/main/HISTORY.md}{public history}.
+Released seeds permit replay. Fresh validation requires new data.
+
+This analysis uses data collected by NASA's \kep{} and TESS missions
+and products from the Villanova EB teams. We acknowledge NASA's
+Science Mission Directorate, NASA's Explorer Program, and the
+Mikulski Archive for Space Telescopes at STScI. This work used data from
+the European Space Agency mission \href{https://www.cosmos.esa.int/gaia}{Gaia},
+processed by the \href{https://www.cosmos.esa.int/web/gaia/dpac/consortium}{Gaia
+Data Processing and Analysis Consortium} with support from national
+institutions participating in the Gaia Multilateral Agreement. We used
+M.~Bedell's \href{https://gaia-kepler.fun/}{Gaia--Kepler cross-match}
+and the VizieR catalogue service at CDS, Strasbourg. This work uses
+NASA/ESA Hubble Space Telescope observations from MAST, program
+GO-17505. STScI is operated by AURA under NASA contract NAS 5-26555.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2.2pt}
+\setlength{\parskip}{0pt}
+\bibitem{chak} S. Chakrabarti et al. (2022), ApJL 928, L17.
+\linkdoi{10.3847/2041-8213/ac5c43}. \sref{2112.08231}.
+\bibitem{price} E. M. Price and L. A. Rogers (2014), ApJ 794, 92.
+\linkdoi{10.1088/0004-637X/794/1/92}.
+\bibitem{program} Space Telescope Science Institute, HST GO-17505.
+\href{https://www.stsci.edu/hst/phase2-public/17505.pro}{Phase II proposal},
+\href{https://www.stsci.edu/hst-program-info/visits/?program=17505}{execution log}
+and \href{https://www.stsci.edu/hst-program-info/program/?program=17505}{program record}.
+\bibitem{essen} C. von Essen et al. (2020), AJ 160, 34.
+\linkdoi{10.3847/1538-3881/ab93dd}. \sref{2005.07203}.
+\bibitem{clock} NASA HEASARC,
+\href{https://heasarc.gsfc.nasa.gov/docs/tess/data_release_notes.html}{TESS
+condensed data release notes}, especially sectors 3 and 20.
+\bibitem{triples} T. Borkovits et al. (2025), A\&A 695, A209.
+\linkdoi{10.1051/0004-6361/202453616}.
+\bibitem{nc} T. Borkovits et al. (2026), Universe 12, 107.
+\linkdoi{10.3390/universe12040107}.
+\bibitem{kirk} B. Kirk et al. (2016), AJ 151, 68.
+\linkdoi{10.3847/0004-6256/151/3/68}.
+\bibitem{prsa} A. Pr\v{s}a et al. (2022), ApJS 258, 16.
+\linkdoi{10.3847/1538-4365/ac324a}.
+\bibitem{berger} T. A. Berger et al. (2020), AJ 159, 280.
+\linkdoi{10.3847/1538-3881/159/6/280}.
+\bibitem{gaia} Gaia Collaboration, A. Vallenari et al. (2023), A\&A 674, A1.
+\linkdoi{10.1051/0004-6361/202243940}.
+\bibitem{lind} L. Lindegren et al. (2021), A\&A 649, A2.
+\linkdoi{10.1051/0004-6361/202039709}.
+\bibitem{kclock} STScI,
+\href{https://archive.stsci.edu/kepler/timing_error.html}{Statement on Kepler
+Timing Error}. See also the
+\href{https://keplerebs.villanova.edu/about}{KEBC file and time definitions}.
+\bibitem{spots} D. Kjurkchieva and T. Atanasova (2016),
+\href{https://astro.bas.bg/AIJ/issues/n24/DKjurkchieva.pdf}{Bulgarian Astronomical Journal 24, 3}.
+\bibitem{welsh} W. F. Welsh et al. (2012), Nature 481, 475.
+\linkdoi{10.1038/nature10768}. \sref{1204.3955}.
+\bibitem{tran} K. Tran et al. (2013), ApJ 774, 81.
+\linkdoi{10.1088/0004-637X/774/1/81}.
+\bibitem{fl} K. G. He\l miniak et al. (2019), MNRAS 484, 451.
+\linkdoi{10.1093/mnras/sty3528}.
+\bibitem{wind} D. Windemuth et al. (2019), MNRAS 489, 1644.
+\linkdoi{10.1093/mnras/stz2137}. VizieR tables 2--5,
+\linkdoi{10.26093/cds/vizier.74891644}.
+\bibitem{jenkins} J. M. Jenkins et al. (2010), ApJL 713, L120.
+\linkdoi{10.1088/2041-8205/713/2/L120}.
+\bibitem{paec} STScI, \href{https://archive.stsci.edu/hst/paec.html}{Planned and Archived Exposures Catalog}, 3 August 2026.
+NASA HEASARC, \href{https://heasarc.gsfc.nasa.gov/W3Browse/hst/hstpaec.html}{HSTPAEC}.
+\bibitem{wfc3} STScI, WFC3 Data Handbook, \href{https://hst-docs.stsci.edu/wfc3dhb/chapter-10-wfc3-spatial-scan-data/10-2-ir-scanned-data}{section 10.2, IR scanned data}.
+\bibitem{koitwelve} V. Bourrier et al. (2015), KOI-12b Doppler tomography.
+\sref{1504.04130}.
+\bibitem{masuda} K. Masuda (2017), Kepler-448b and Kepler-693b companions.
+\linkdoi{10.3847/1538-3881/aa7aeb}.
+\bibitem{eastman} J. Eastman, R. Siverd and B. S. Gaudi (2010), PASP 122, 935.
+\linkdoi{10.1086/655938}.
+\bibitem{erfa} ERFA, version 2.0.1,
+\href{https://github.com/liberfa/erfa/tree/9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3}{Earth position and TDB routines}.
+\bibitem{orbit} NASA/JPL Solar System Dynamics,
+\href{https://ssd-api.jpl.nasa.gov/doc/horizons.html}{Horizons},
+HST target $-48$, Earth center, ICRF. See also
+\href{https://arxiv.org/abs/2606.12244}{STIS ISR 2026-02} on orbital corrections.
+\bibitem{cut} STScI, \href{https://mast.stsci.edu/tesscut/}{TESScut}.
+\href{https://archive.stsci.edu/files/live/sites/mast/files/home/missions-and-data/active-missions/tess/_documents/EXP-TESS-ARC-ICD-TM-0014-Rev-F.pdf}{TESS Science Data Products Description Document}, rev.~F, Fig.~5.
+\bibitem{ffitime} R. Handberg et al. (2021), TESS Data for Asteroseismology.
+Photometry. \linkdoi{10.3847/1538-3881/ac09f1}.
+\bibitem{liakos} A. Liakos (2020), A\&A 642, A91, section 2.2.
+\linkdoi{10.1051/0004-6361/202038065}.
+\end{thebibliography}
+\endgroup

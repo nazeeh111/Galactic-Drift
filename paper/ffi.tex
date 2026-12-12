@@ -1,0 +1,86 @@
+\section{Independent TESS images of the Hubble targets}
+The HST displacement in KIC 9284741 invites a check on the intervening
+years. We fixed all four target identities and 1,115 primary and
+secondary predictions before opening new full-frame photometry.
+This was a supplemental test motivated by HST. KIC 6131659 had already
+been timed as a control with different TESS reductions. We use no
+membership changes in the original survey.
+
+\subsection{From image to time}
+We obtained 38 TESScut files at the DR3 positions, in sectors 14--15,
+40--41, 54--55, 74--75 and 81--82 \cite{cut}. Each file contains
+an $11\times11$ pixel time series. We require the central $5\times5$
+region inside the TESS science area, columns 45--2092 and rows 1--2048.
+Four files fail. One has only one finite row and some others contain
+finite values on collateral pixels. We use zero quality flags and a
+central $3\times3$ aperture, subtracting the median of the two outer
+rings restricted to active pixels. A difference image from in-eclipse
+and nearby out-of-eclipse samples tests localization. The centroid
+of positive deficits lies within 1.38 pixels of the cutout center
+for events accepted by both methods. The large pixels can still
+contain unresolved blends.
+
+Full-frame timestamps are referenced to the detector \cite{ffitime}.
+We undo the supplied barycentric term, then recompute it toward the
+moving target using ERFA and two-hour JPL Horizons states of TESS
+relative to Earth. In days, with $\Delta_{\rm R}$ in seconds,
+\begin{equation}
+ t_{\rm obs}=\mathrm{TIME}-\mathrm{TIMECORR},\qquad
+ t_{\rm target}=t_{\rm obs}+
+     \Delta_{\rm R}(t_{\rm obs},\mathbf n_i)/86400.
+\end{equation}
+The sampling midpoint is used. This adjustment reaches 50.06 s in
+the measured windows. The spacecraft term alone approaches one second.
+We interpolate position and velocity using cubic Hermite segments.
+A four-hour grid checked at intervening samples differs by at most
+0.043 ms in light time. This bounds the observed interpolation discrepancy
+only. Irregularities around integer frame spacings in the earliest sectors
+reach seconds, so we test omission of the 1800 s data. Absolute clocks
+and spectral response remain separate sources of uncertainty.
+
+Of 94 predicted occurrences in the returned sectors, including eight
+on excluded footprints, we obtain 67 spline times and 69 reflection
+times. Both methods give a time for 67 events. For A we integrate the
+historical shapes at the 1800, 600 or 200 s cadence. This approximates
+the sum of shorter live exposures by a boxcar. B minimizes reflection
+loss over all interpolation intervals with a separate depth requirement.
+We retain failed fits, alternative apertures and a timing comparison
+at the supplied CCD dates. The 13,683 retained samples are from windows
+around predictions, including windows that fail the timing tests.
+\clearpage
+
+\subsection{Can TESS distinguish the HST displacements?}
+For each binary we fit an effective curvature normalized to its
+HST primary epoch. A TESS residual has response
+$(q_j-h_jq_K)/(q_\ast-h_\ast q_K)$ to a unit displacement in seconds
+at that epoch. The $h$ vectors use the corresponding eclipse's
+historical affine fit. We use separate primary and secondary fits to
+the same old A data for both new estimators. The covariance includes
+the resulting shared prediction errors. HST measurements are excluded
+from the TESS fit.
+
+\fig{ffi}{Observed residuals for the two best sampled targets. TESS
+symbols give the median of A in each pair of sectors and bars show
+the full range, without weighting. Horizontal groups are equally
+spaced. HST symbols show individual primary fits with the optical shape
+and the uniform disks with ramps, both for the original aperture.
+The first HST disk point shifts from $+111$ to $+17$ s on recentering.}
+
+\noindent
+With absolute clocks, TESS A gives $+36\pm5$ s for KIC 6131659,
+$-129\pm23$ s for 9284741, $-31\pm206$ s for 5986209 and $-4\pm9$ s
+for 4847832. These formal errors assume constant curvature.
+For 9284741, B gives $-135$ s with $\chi^2=733$ on 23 degrees of
+freedom. With a wider aperture B gives $-26$ s, while A gives $-103$ s.
+Dropping the 1800 s data gives $-131$ s for A.
+An unknown TESS offset changes A to $-146\pm81$ s. Adding a rate
+increases the error to 1,048 s. The early times warrant new photometry
+and systemic velocity measurements. The Galactic shift alone would be $-0.009$ s.
+
+Across the four systems with transverse motion removed, the formal
+field error for A is 1,224 for absolute clocks and 2,670 with sector
+offsets. Free direction terms in each sector increase it to 135,976.
+If the response of each source were constant within a sector, those
+terms and the offset would project it out exactly. No fitted curvature
+in these stars has a secure Galactic interpretation.
+\clearpage

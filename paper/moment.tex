@@ -1,0 +1,41 @@
+\section{A timing method based on missing light}
+We introduced method C after opening the first physical injections.
+It does not require a learned shape or reflected interpolation.
+In each recentered event let $D_j$ be the difference between the
+fitted outer line and measured flux at $x_j$, in units of the adopted
+duration $w$. For $u=x_j-c$, set $W(u)=1$ through $|u|=0.48$, zero
+beyond $0.72$ and use a half cosine from one to zero in between. We
+solve for the local center $c$ using
+\begin{equation}
+  \sum_j d_j W(x_j-c)(x_j-c)D_j=0,\qquad |c|\leq0.12 ,
+\end{equation}
+where $d_j$ is the local sample spacing capped at 1.5 times the
+exposure in these units. This uses the measured integrated flux.
+Convolution with a normalized centered box preserves the first moment
+of a complete continuous deficit. The finite taper, gaps, sampling
+and an imperfect baseline can break this property. We propagate
+independent flux errors through the root including the fitted
+line. The stellar shape and detector errors are additional.
+
+Of the 8,480 local events, 88 fail the added coverage, depth or
+root tests. The 722 matched means use 8,111 events. The observed
+joint fit gives $+37{,}184\pm1{,}676$ (formal) and matched
+differences give $-33{,}834\pm3{,}124$. Repeating the already
+revealed uniform-disk test gives a response of 0.991 at fixed
+weights and 0.998 after refitting. The clock alone gives below
+$10^{-6}$ in magnitude. The companion and spot test loses one event
+and produces a false response above 11,000.
+
+\paragraph{A second masked shape test.}
+We fixed the C sample and locked a new assignment. We fit a flat
+core with cosine shoulders to binned \kep{} photometry from BKJD
+700 onward, disjoint from training A. Independent of any measured
+date, we fit a center, depth and line per observed event. We shift the
+profile by differencing its analytic exposure averages and translate
+the timestamps separately. All three estimators see the same samples.
+Let $x$ be the signed injected field at the event dates and $P$ the
+unweighted projection onto a line for each binary. Then $x$ and
+$(I-P)x$ give the same field response in exact timing data, while
+$Px$ is a pure change of epoch and period.
+\input{shape_results}
+\clearpage

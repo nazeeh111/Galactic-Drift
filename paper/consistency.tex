@@ -1,0 +1,56 @@
+\section{Shared prediction errors across missions}
+The separate TESS and HST comparisons use the same historical Kepler
+ephemeris. Their errors are therefore correlated even if each mission
+has an independent detector and clock. We test a specific hypothesis
+in which each binary follows a single constant curvature over the
+whole time span. Let $y$ be its TESS residuals after the Kepler
+extrapolation, $A$ the response to unit HST-epoch displacement and any
+TESS clock terms, $h$ the HST measurement, and $a=(1,0,\ldots,0)^\mathsf T$.
+The respective expectations are $A\beta$ and $a^\mathsf{T}\beta$.
+Use the block covariance
+\begin{equation}
+ \begin{pmatrix} C & v\\ v^\mathsf{T} & c_h\end{pmatrix},\quad
+ v_j = z_j^\mathsf{T}V_Kz_h\ (j\in{\cal P}),\quad
+ c_h=\sigma_h^2+z_h^\mathsf{T}V_Kz_h .
+\end{equation}
+Here $\mathcal P$ is the set of TESS primaries, $z$ denotes the epoch and cycle design in the primary ephemeris, and $V_K$ its fitted covariance. We set $v_j=0$ on secondaries because
+their Kepler reference was fitted separately. The matrix $C$ includes
+analogous blocks for the two types. We treat event errors as otherwise
+independent in this diagnostic.
+
+With $\widehat\beta$ from TESS generalized least squares, the best
+linear unbiased prediction of the HST residual uses both the fitted
+mean and the remaining correlated variation,
+\begin{align}
+ p &= a^\mathsf{T}\widehat\beta+
+     v^\mathsf{T}C^{-1}(y-A\widehat\beta), \qquad
+ b=a-A^\mathsf{T}C^{-1}v,\\
+ V &= c_h-v^\mathsf{T}C^{-1}v+
+      b^\mathsf{T}(A^\mathsf{T}C^{-1}A)^{-1}b .
+\end{align}
+The increment in minimized $\chi^2$ on adding HST equals $(h-p)^2/V$.
+We verify this with a separate joint fit. Treating a measured HST
+time as an error-free hypothesis gives a different test.
+
+\begin{center}\small
+\captionof{table}{Signed conditional residuals $(h-p)/\sqrt{V}$ under
+absolute clocks and TESS A for both eclipse types. HST alternatives
+share photons. The orbit deletion column uses that dispersion as the
+new A error instead of its local derivative error.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+KIC & Optical shape & Orbit deletion & Disk ramp & Recentered disk\\
+\midrule
+6131659 & $-0.78$ & $-0.28$ & $2.37$ & $-2.70$\\
+5986209 & $1.31$ & $0.58$ & $0.16$ & $0.16$\\
+9284741 & $-1.33$ & $-0.12$ & $-1.10$ & $-1.09$\\
+4847832 & $-1.13$ & $-0.28$ & $-1.08$ & $-1.11$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The sign reversal for 6131659 shows how strongly the result depends
+on aperture choice. For 9284741 a common large early displacement is
+plausible, but a TESS rate error severely weakens its prediction.
+A free HST offset per visit removes the comparison altogether.
+None of these tests identifies a force acting on the binary.
+\clearpage

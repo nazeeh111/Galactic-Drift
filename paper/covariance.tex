@@ -1,0 +1,67 @@
+\section{Can temporal correlations explain the discrepancy?}
+The 188 late contrasts allow a diagnostic with the original split.
+We chose the following alternatives after disclosure. We fit each
+noise amplitude to the 486 early means alone, without optimizing the
+late scores. No new seasons became available for model selection.
+
+For two means $i,j$ let $J_{ij}$ be one for the same binary and zero
+otherwise, $\ell$ their absolute separation in years, $r=\sqrt3\,\ell/4$,
+$s_i=+1$ for a primary and $-1$ for a secondary, and
+$u_i^{(2)}=\overline{u^2}_i$. Let $C_0$ be the diagonal covariance used
+for the original fit. We test the model
+\begin{equation}
+ C_{ij}=\alpha^2(C_0)_{ij}
+ +J_{ij}\left[b^2 u_i^{(2)}u_j^{(2)}
+ +a^2(1+r)e^{-r}+d^2 s_i s_j e^{-\ell/0.5}\right].
+\end{equation}
+Here $b$ is the dispersion in seconds of intrinsic delay at one
+decade. The other two terms allow smooth changes common to both
+minima and shorter opposite-sign changes. These zero-mean Gaussian
+processes are independent between binaries. Their fixed timescales
+illustrate a sensitivity to correlations. The data do not establish a
+unique physical process.
+
+We minimize the Gaussian negative log likelihood of the early contrasts
+at $\lambda=0$, including the log determinant. We use three starting
+points with $1\leq\alpha\leq100$ and $10^{-4}$--$10^4$ s for each
+included amplitude. For full-rank early and late contrast matrices
+$E,L$ annihilating the joint nuisance design, define $C_{LE}=LCE^\mathsf{T}$
+and similarly for the other blocks. The conditional innovation and
+its covariance are
+\begin{equation}
+ (L-C_{LE}C_{EE}^{-1}E)y,\qquad
+ C_{LL}-C_{LE}C_{EE}^{-1}C_{EL}.
+\end{equation}
+Here $E$ is zero on late dates. $L$ forms the projected prediction
+errors of the original test. Independent full generalized least squares
+agrees with the sequential calculation.
+
+\begin{center}\small
+\captionof{table}{Retrospective late scores at zero field and full-sample
+conditional sensitivities. Each score uses 188 contrasts. The final two
+columns use the full data. A large or very small score can indicate
+miscalibrated uncertainty.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Method & Free amplitudes & $\alpha$ & Late $\chi^2$ &
+ $\widehat\lambda$ & $\sigma_\lambda$\\
+\midrule
+A & None & 1 & 7743 & 39041 & 1062\\
+A & $\alpha$ & 4.25 & 429 & 39041 & 4513\\
+A & $\alpha,b$ & 3.23 & 105 & $-17014$ & 114754\\
+A & $\alpha,a,d$ & 2.09 & 165 & 26216 & 19881\\
+B & None & 1 & 6915 & 36484 & 1422\\
+B & $\alpha$ & 2.70 & 946 & 36484 & 3845\\
+B & $\alpha,b$ & 2.00 & 821 & 68637 & 116254\\
+B & $\alpha,a,d$ & 1.35 & 1439 & 22506 & 20271\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The smooth amplitude $a$ is 69.5 s for A and 77.1 s for B.
+For A the opposite-sign amplitude reaches the lower bound, while B
+gives 3.2 s. With all amplitudes free, $b$ reaches its lower bound for
+both methods. The fit is sensitive to assumptions about variation on
+timescales longer than the observations. A plausible score in one
+reduction cannot calibrate the other. We have not propagated uncertainty
+in the fitted covariance or its selection.
+\clearpage
