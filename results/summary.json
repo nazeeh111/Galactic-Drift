@@ -14,5 +14,11 @@
   "shk_scale_sd": 0.05426573521417087,
   "shk_distance_only_scale_sd": 0.05414657762865114,
   "joint_scale_at_unit_sd": 0.02711650799021274,
-  "empirical_A0_per_kpc": 1640.3966948030845
+  "residual_scaled_A0_per_kpc": 1640.3966948030845,
+  "pair_jackknife_A0_per_kpc": 8927.45156802286,
+  "sensitivity_scale_A0_per_kpc": 8927.45156802286,
+  "raw_reference_bkjd": 700.0,
+  "joint_information_over_raw": 0.01957030812277796,
+  "joint_information_over_ephemerides": 0.09621428795774847,
+  "interpretation": "conditional sensitivities only, no calibrated Galactic constraint"
 }

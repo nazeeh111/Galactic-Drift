@@ -54,6 +54,10 @@ results:
 	"$(PYTHON)" src/scan_recenter.py summary
 	"$(PYTHON)" src/ffi_timing.py
 	"$(PYTHON)" src/ffi_interpret.py
+	"$(PYTHON)" src/ffi_consistency.py
+	"$(PYTHON)" src/astrometric_check.py
+	"$(PYTHON)" src/forward_audit.py
+	"$(PYTHON)" src/reflection_response.py
 
 fetch:
 	"$(PYTHON)" src/catalog.py fetch $(GITHUB)
@@ -89,3 +93,11 @@ figures:
 	"$(PYTHON)" src/fig_ffi.py
 paper:
 	"$(PYTHON)" src/bundle.py
+
+
+# Supply the 28 digest-checked public survey products in work/photometry.
+.PHONY: raw-check
+raw-check:
+	"$(PYTHON)" -u src/local_clock.py replay --jobs $(JOBS) --no-cache
+	"$(PYTHON)" src/local_losses.py --verify
+	"$(PYTHON)" -u src/forward.py replay --jobs $(JOBS)

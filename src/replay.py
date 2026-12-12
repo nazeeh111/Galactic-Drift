@@ -33,7 +33,10 @@ def verify_paths():
                 'simulations/timewarp_masked.csv','simulations/local_clock_masked.csv',
                 'simulations/local_clock_estimates.csv','simulations/local_clock.sha256',
                 'data/exploratory/local_times.csv','data/observations/hst_photometry.csv',
-                'simulations/survey_recovery.csv','simulations/reflection_branches.csv'}
+                'simulations/survey_recovery.csv','simulations/reflection_branches.csv',
+                'simulations/forward.sha256','simulations/forward_masked.csv',
+                'simulations/forward_estimates.csv','simulations/forward_recovery.csv',
+                'simulations/physical_global_response.csv'}
     require(required <= seen,'incomplete checksum manifest')
     print('Verified',len(seen),'frozen inputs and archived predictions',flush=True)
 
@@ -95,6 +98,9 @@ def replay(quick=False):
             check()
         import survey_replay
         survey_replay.verify()
+        import forward
+        print('Refitting physical-flux and clock cases from the saved anonymous survey windows',flush=True)
+        forward.main('verify',1)
     verify_paths()
     print('PASS','timing level only' if quick else 'all timing, flux and survey checks',flush=True)
 

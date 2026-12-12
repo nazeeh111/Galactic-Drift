@@ -172,6 +172,9 @@ def cov(rows,old,method):
 
 
 def compare():
+    # The fixed-ramp delta chi-square is only a point hypothesis. A comparison
+    # with an uncertain HST time needs ffi_consistency.py and its shared
+    # ephemeris covariance.
     # Normalize curvature to the HST primary epoch for each source. Fits
     # here use TESS and its Kepler reference only. No HST flux is in them.
     times=read(RESULT)
@@ -197,7 +200,7 @@ def compare():
                                ('sector',sectors)]:
                     q=dict(kic=k,stream=label,method=method,clock=name,n=len(x),estimate_s='alias',
                         formal_s='inf',scaled_s='inf',chi2='',dof='',predicted_hst_ramp_s=disk[k],
-                        delta_chi2_zero='',delta_chi2_ramp='')
+                        delta_chi2_zero='',delta_chi2_fixed_ramp='')
                     try: result=fit(x,y,z,s)
                     except ValueError as err:
                         if 'identifiable' not in str(err): raise
@@ -206,7 +209,7 @@ def compare():
                         q.update(estimate_s=a,formal_s=sig,
                               scaled_s=sig*np.sqrt(max(1.,chi/dof)) if dof>0 else 'inf',
                               chi2=chi,dof=dof,delta_chi2_zero=(a/sig)**2,
-                              delta_chi2_ramp=((a-disk[k])/sig)**2)
+                              delta_chi2_fixed_ramp=((a-disk[k])/sig)**2)
                     rows.append(q)
     write(HISTORY,rows)
     for r in rows:

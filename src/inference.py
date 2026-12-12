@@ -115,12 +115,13 @@ def apply(rows):
     # A joint constant distance slope (per kpc), in A0/kpc and conditional on
     # treating sightline variation as negligible within this limited field.
     slope=p.solve(override=p.tau*p.star('d50'))
-    jack=[]
+    jack=[];slope_jack=[]
     for pair in PAIRS:
         q=Panel([a for a in rows if a['kic'] not in (pair['near'],pair['far'])],p.stars)
         run=q.solve()
         results.append(summarize('omit_pair_'+pair['pair'],run))
         jack.append(run['theta'])
+        slope_jack.append(q.solve(override=q.tau*q.star('d50'))['theta'])
     # Shape and variability diagnostics multiply event-level physical proxies,
     # rather than removing unrelated fixed fractions of the estimated effect.
     depth=vec(rows,'depth')
@@ -143,7 +144,17 @@ def apply(rows):
         unit_response=h@p.x,max_abs_nuisance_weight=np.max(abs(h@p.z())),
         distance_shuffle_ge=int(np.sum(abs(scores)>=abs(scores[0])-1.e-9)),
         permutations=len(shuffles),**astrometry_budget(p,h))
-    diagnostics['empirical_A0_per_kpc']=slope['se']*np.sqrt(max(1.,slope['chi2']/slope['dof']))
+    # Do not call a residual-only rescaling an empirical constraint. It
+    # omits the strong dependence on pair membership and confounded periods.
+    slope_scaled=float(slope['se']*np.sqrt(max(1.,slope['chi2']/slope['dof'])))
+    slope_jack_sd=float(np.sqrt(n-1)*np.std(slope_jack))
+    diagnostics.update(residual_scaled_A0_per_kpc=slope_scaled,
+         pair_jackknife_A0_per_kpc=slope_jack_sd,
+         sensitivity_scale_A0_per_kpc=max(slope_scaled,slope_jack_sd,float(slope['se'])),
+         raw_reference_bkjd=BASE,
+         joint_information_over_raw=float(r['retained']),
+         joint_information_over_ephemerides=float((p.solve('ephemeris')['se']/r['se'])**2),
+         interpretation='conditional sensitivities only, no calibrated Galactic constraint')
     # Conditional intrinsics with zero population mean and exchangeability.
     random_floor=[]
     for sd in (0,1,10,100,1000,10000,100000):

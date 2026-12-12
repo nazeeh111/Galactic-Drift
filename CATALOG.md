@@ -1,0 +1,49 @@
+# Measurement and simulation guide
+
+The [locked study](PROTOCOL.md) has 14 catalog candidates. The later image and timing experiments have their own samples and acceptance criteria. Do not pool the tables as independent measurements. KIC, TIC, Gaia and detector identifiers should be read as strings. The same sky object may occur in more than one product.
+
+## From a target to a measured time
+
+1. Look up KIC, TIC, Gaia DR3 source ID, equatorial and Galactic coordinates in [geometry](data/design/geometry.csv). Use [the selection table](data/design/selection.csv) for the original 72-way match. [Pairing](data/design/pairs.csv) uses the original selection distances. The default field model uses DR3, under which the first pair is on the same side of the bin boundary. [Rematching](results/dr3_rematch.csv) is a separate exercise.
+2. Find the raw product names, provider URLs and hashes in [products](data/design/products.csv) and the shared TESS calendar in [tess_windows](data/design/tess_windows.csv). A 27-day window may straddle a sector boundary. It is not a mission sector identifier.
+3. In [times](data/observations/times.csv), join on KIC, eclipse kind, cycle and window. There are two estimates of each of 8,497 accepted events. P and S follow the Kepler reference epoch, even when the apparent depth order changes in another bandpass. [Rejects](data/observations/rejects.csv) records failed extracted events. An empty gap provides no event for a timing fit.
+4. The primary regression uses only the [matched calibration windows](data/observations/matched.csv). Each row is an arithmetic mean of individual dates of one kind for one binary. The two members of a pair have measurements of that kind in the same window. It does not require identical midpoints. The full set of [window means](data/observations/windows.csv) is available separately.
+5. The conditional [holdout result](results/holdout.json) and [innovations](results/innovation.csv) compare later measurements to the locked model after eliminating uncalibrated modes. Individual unprojected residuals depend on a gauge. Use the fitted contrasts.
+
+### Main columns and units
+
+| Field | Convention |
+| --- | --- |
+| `bkjd` | Calculated event date in BJD TDB minus 2454833 under the adopted archive convention |
+| `bjd_a`, `bjd_b` | Two observed dates in full BJD TDB |
+| `a_s`, `b_s` | Observed minus calculated in seconds, positive for a later arrival |
+| `sa_s`, `sb_s` | Conditional single-method standard errors in seconds. The methods share data |
+| `width_d`, `exposure_s` | Nominal extraction width in days and adopted rectangular integration interval in seconds |
+| `depth`, `noise` | Fractional flux estimates |
+| `second` | Mean squared elapsed time in Julian decades relative to BKJD 700 |
+| `n` | Number of exposures in an individual event, or number of events in a window |
+| `gal`, `shk` | Model source-minus-Solar acceleration and positive transverse acceleration in units of 10⁻¹⁰ m s⁻² |
+| `d16`, `d50`, `d84` | Quantiles of the adopted distance distribution, in kpc |
+| `mu_ra`, `mu_dec` | Proper motions in mas per year, including the cosine factor for right ascension |
+
+[Single-system estimates](results/single.csv) use the acceleration unit above. In [joint estimates](results/fits.csv), unit scale means the specified field. In [the direct distance regression](results/distance_slopes.csv) the coefficient is acceleration units per kpc. [Summary](results/summary.json) distinguishes formal, residual-rescaled and pair-deletion uncertainty. None gives a calibrated confidence limit.
+
+## Additional observed times
+
+| Product | Scope and interpretation |
+| --- | --- |
+| [Pilot](data/observations/kepler34.csv) and [controls](data/observations/controls.csv) | Kepler-34 and KIC 6131659. Published-date comparisons can share the original observations |
+| [Proposal example](data/observations/proposal_target.csv) | Kepler primaries of KIC 4144236. The HST experiment for that specific target is a forecast |
+| [Other reductions](data/exploratory/) | Timing and aperture sensitivity tests after the original reveal. The local timing experiment has its own [losses](data/exploratory/local_losses.csv) |
+| [GO-17505 Kepler](data/observations/go17505_kepler.csv) | Historical primaries and secondaries of the four targets actually observed by HST |
+| [HST scans](data/observations/hst_photometry.csv) and [read differences](data/observations/hst_differences.csv) | Measured detector rates in electrons per second and integrated counts in electrons. HST detector table dates use BJD TDB minus 2451545 |
+| [HST times](results/hst_midpoints.csv) and [disk fits](results/hst_disks.csv) | One HST primary per target with alternative fits. A denotes an optical shape, B a free even infrared shape here. Inspect the flags and orbit-deletion scales |
+| [TESS image products](data/followup/ffi_products.csv) and [windows](data/observations/ffi_samples.csv) | Brightness and sky rates from TESS cutouts. Delivered and recomputed `btjd` use BJD minus 2457000. The latter incorporates the target-specific barycentric correction |
+| [TESS image timings](data/observations/ffi_times.csv) | 94 event opportunities. Check `a_flag` and `b_flag` before using a date. A fits the optical profile and B exhaustively minimizes the reflection loss. Both reference the fixed Kepler A prediction |
+| [Inter-mission residuals](results/intermission.csv) | Combines both new timing uncertainties and the shared historical ephemeris covariance. An absolute-clock model is an assumption. A per-visit HST clock offset consumes the contrast |
+
+## Simulations and designs
+
+All injections and their recovery are under [simulations](simulations/). The masked window products include a reference case to define the responses, with separate unperturbed measurements under `data/`. Synthetic differences never enter the observation catalog. [Figures measured from the proposal](data/verification/) contain binned numerical readouts. They confer no access to posterior samples. [HST observing times and forecasts](data/followup/) and [nominal future schedules](results/nonoverlap.csv) do not constitute observations at the predicted dates.
+
+The [physical challenge](simulations/FORWARD.md) changes integrated flux and reported time separately. [Response by method](simulations/forward_recovery.csv) and [per-event transfer](simulations/physical_event_response.csv) retain the failed reflection test. [Interpolation intervals](simulations/reflection_groups.csv) diagnose where it failed. The signs and amplitudes in a paired test are not estimates of the Galactic signal in the data.
