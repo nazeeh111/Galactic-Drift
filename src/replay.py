@@ -1,10 +1,8 @@
 """Offline replay of the committed masked challenges. No archive or Git access."""
 import hashlib
-from pathlib import Path
-import sys
 import numpy as np
 from catalog import ROOT, WORK, read
-from field import SIM, DESIGN
+from disclosures import check_disclosures
 import blind
 import flux
 import timewarp
@@ -51,17 +49,11 @@ def verify_paths():
         required.update(str(f.relative_to(ROOT)) for f in (ROOT/folder).rglob('*')
                         if f.suffix in ('.csv','.json','.npy','.npz','.txt','.sha256') and f.is_file())
     require(required <= seen,'incomplete checksum manifest')
-    print('Verified',len(seen),'frozen inputs and archived predictions',flush=True)
-
-
-def check_predictions(scores, masked):
-    # Before and after files must agree for every pre-unblinding column.
-    for a,b in zip(read(scores),read(masked),strict=True):
-        require(all(a[k]==v for k,v in b.items()), 'archived prediction changed at reveal')
+    count = check_disclosures(ROOT)
+    print('Verified',len(seen),'frozen files and',count,'scored predictions',flush=True)
 
 
 def check_timing():
-    check_predictions(SIM/'recovery.csv',blind.PRED)
     rows = {r['case']:r for r in read(WORK/'replay/recovery.csv') if r['mode']=='sky'}
     require(len(rows)==8,'missing timing cases')
     for case,truth in [('blank',0),('clock',0),('sky_only',0),('drift_clock',-1),
@@ -72,7 +64,6 @@ def check_timing():
 
 
 def check_flux():
-    check_predictions(SIM/'flux_recovery.csv',flux.PRED)
     rows = read(WORK/'flux_replay/scores.csv')
     for method in 'ab':
         r = {q['case']:q for q in rows if q['method']==method}
@@ -84,7 +75,6 @@ def check_flux():
 
 
 def check_timewarp():
-    check_predictions(SIM/'timewarp.csv',timewarp.PRED)
     rows = read(WORK/'warp_replay/scores.csv')
     for mode in ('fixed','local'):
         for method in 'ab':

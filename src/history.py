@@ -4,23 +4,16 @@ This checks ancestry, file changes and public seed commitments. A Git tree
 cannot prove when an analyst accessed an archive or learned an assignment.
 """
 from collections import defaultdict
+import csv
 from pathlib import Path
 from hashlib import sha256
-from subprocess import check_output
+from subprocess import CalledProcessError, check_output
+from disclosures import BLINDS, check_disclosures
 import argparse
 
 ROOT=Path(__file__).resolve().parents[1]
 URL='https://github.com/nazeeh111/Galactic-Drift/commit/'
 INDEX=ROOT/'HISTORY.md'
-BLINDS=[
-    ('Projected timing','data/design/blind.sha256','masked_estimates.csv','disclosed-seed.txt'),
-    ('Interpolated flux','data/design/blind.sha256','flux_masked.csv','disclosed-seed.txt'),
-    ('Two-star timestamp shift','timewarp.sha256','timewarp_masked.csv','timewarp-seed.txt'),
-    ('Survey clock','survey.sha256','survey_masked_estimates.csv','survey-seed.txt'),
-    ('Recentered clock','local_clock.sha256','local_clock_estimates.csv','local-clock-seed.txt'),
-    ('Physical profile','forward.sha256','forward_estimates.csv','forward-seed.txt'),
-    ('Alternate shape and affine shifts','shape.sha256','shape_estimates.csv','shape-seed.txt'),
-    ('Revised DR3 sample','rematch.sha256','rematch_estimates.csv','rematch-seed.txt')]
 OBS=[
     ('Survey and seasons','PROTOCOL.md','data/observations/times.csv'),
     ('Matched sample','data/design/pairs.csv','data/observations/matched.csv'),
@@ -39,12 +32,38 @@ def git(*args):
     return check_output(['git',*args],cwd=ROOT).decode()
 
 
+def check_tree(commit, names):
+    """Match the files being read to one recorded tree, without Git filters."""
+    paths = sorted(names)
+    entries = git('ls-tree', '-r', commit, '--', *paths)
+    blobs = {}
+    for line in entries.splitlines():
+        kind, name = line.split('\t', 1)
+        mode, obj, oid = kind.split()
+        if obj != 'blob' or mode != '100644':
+            raise ValueError('expected an ordinary file: '+name)
+        blobs[name] = oid
+    for name in paths:
+        path = ROOT/name
+        if name not in blobs or not path.is_file() or path.resolve() != path:
+            raise ValueError('missing or redirected publication: '+name)
+    hashes = git('hash-object', '--no-filters', '--', *paths).splitlines()
+    for name, actual in zip(paths, hashes, strict=True):
+        if actual != blobs[name]:
+            raise ValueError('working file differs from the published bytes: '+name)
+
+
 def audit():
     if git('rev-parse','--is-shallow-repository').strip()!='false':
         raise ValueError('use a full clone for the history audit')
+    head = git('rev-parse', 'HEAD').strip()
+    files = {path for _, p, q in OBS for path in (p, q)}
+    files.update(path for challenge in BLINDS for path in challenge.paths())
+    check_tree(head, files)
+    check_disclosures(ROOT)
     changes=defaultdict(list)
     commits=[]
-    for line in git('log','--reverse','--first-parent','--name-only','--format=@@%H','HEAD').splitlines():
+    for line in git('log','--reverse','--first-parent','--name-only','--format=@@%H',head).splitlines():
         if line.startswith('@@'):
             commits.append(line[2:])
         elif line:changes[line].append(len(commits)-1)
@@ -57,7 +76,7 @@ def audit():
     def item(path):
         return '[`'+path.split('/')[-1]+'`]('+path+')'
     lines=['# Forecasts, estimates and disclosures','',
-       'A full clone can check this table with `python src/history.py`. Links follow first-parent ancestry. The check requires a single publication of each listed file and verifies the random commitments from the released bytes. Git records the order of the saved artifacts. It cannot certify private access times or provide independent custody of a key.','',
+       'A full clone can check this table with `python src/history.py`. Links follow first-parent ancestry. The check matches every listed file to the Git tree, checks one publication per file and verifies the random commitments from the released bytes. Each scored table must appear with the release and preserve every masked row and value. Git records the order of the saved artifacts. It cannot certify private access times or provide independent custody of a key.','',
        '## Observations','',
        '| Test | Before the comparison | First result |','| --- | --- | --- |']
     lock=fixed('PROTOCOL.md')
@@ -70,16 +89,17 @@ def audit():
         if i>=j:raise ValueError((p,q))
         lines.append(f'| {label} | {link(i)} {item(p)} | {link(j)} {item(q)} |')
     lines+=['','## Masked additions','',
-       '| Test | Commitment | Estimates | Key release |','| --- | --- | --- | --- |']
+       '| Test | Commitment | Estimates | Key release | Scored rows |','| --- | --- | --- | --- | --- |']
     keys=set()
-    for label,*paths in BLINDS:
-        p,q,r=[a if '/' in a else 'simulations/'+a for a in paths]
-        i,j,k=map(fixed,(p,q,r))
-        if not i<j<k:raise ValueError((p,q,r))
+    for challenge in BLINDS:
+        p,q,r,s=challenge.paths()
+        i,j,k,score=map(fixed,(p,q,r,s))
+        if not i<j<k==score:raise ValueError((p,q,r,s))
         actual=sha256((ROOT/r).read_bytes()).hexdigest()
         if actual!=(ROOT/p).read_text().strip():raise ValueError(('hash mismatch',p))
         keys.add(actual)
-        lines.append(f'| {label} | {link(i)} {item(p)} | {link(j)} {item(q)} | {link(k)} {item(r)} |')
+        lines.append(f'| {challenge.label} | {link(i)} {item(p)} | {link(j)} {item(q)} | '
+                     f'{link(k)} {item(r)} | {len(challenge.identities())} · {item(s)} |')
     if len(keys)!=len(BLINDS)-1:raise ValueError('unexpected key reuse')
     lines+=['','The first two rows use one commitment. The moment diagnostic on the first physical cases was developed after their assignment was known. Only the alternate shape experiment had a new mask for that estimator. All original seasons used in the analysis remain spent. These are paired transfer tests on shared observations.','',
        'The [DR3 pair](data/validation/DR3_TEST.md) supplied no matched TESS contrast under the prescribed cuts. Recentring followed that result. The [additional blocks](data/validation/ADDITIONAL.md) are unpaired and now spent. U1 and U2 interpolate between measured intervals. Only U3 is chronologically later than the training dates.','']
@@ -90,7 +110,12 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--write',action='store_true')
     args=ap.parse_args()
-    text=audit()
-    if args.write:INDEX.write_text(text)
-    if INDEX.read_text()!=text:raise ValueError('history index differs from Git ancestry')
-    print('Verified',len(OBS),'observation sequences and',len(BLINDS),'masked estimate sequences')
+    try:
+        text=audit()
+        if args.write:INDEX.write_text(text)
+        if INDEX.read_text()!=text:raise ValueError('history index differs from Git ancestry')
+    except (ValueError, OSError, CalledProcessError, csv.Error) as exc:
+        ap.error(f'{exc}. Retry in a clean, full clone before regenerating any files.')
+    rows = sum(len(challenge.identities()) for challenge in BLINDS)
+    print('Verified',len(OBS),'observation sequences and',len(BLINDS),
+          'masked estimate sequences covering', rows, 'scored rows')
