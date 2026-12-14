@@ -50,7 +50,14 @@ A [second physical test on the revised sample](simulations/rematch_scores.csv) u
 
 ## Verify from a clean checkout
 
-Python 3.12 with the pinned NumPy and SciPy releases is sufficient. The tests and masked replays work offline after dependencies are installed. Run the following from the repository root.
+For a first check, run `python3 -S src/history.py` in a full Git clone.
+This needs only Python and Git. It checks 11 observation sequences and
+the 133 scored rows across eight masked experiments. The
+[publication index](HISTORY.md#masked-additions) links each anonymous
+estimate to the data disclosed with the public seed. This checks the
+record of the experiment. Numerical replay is a separate step.
+
+For replay, Python 3.12 with the pinned NumPy and SciPy releases is sufficient. The tests and masked replays work offline after dependencies are installed. Run the following from the repository root.
 
 ```sh
 python3.12 -m venv .venv

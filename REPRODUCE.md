@@ -4,6 +4,27 @@ Use a separate clone for regeneration. The release holds the original locked ana
 
 ## Offline checks
 
+### Check the publication record before regeneration
+
+Use a full clone. From its root, run `python3 -S src/history.py`. You
+should see 11 observation sequences and 8 masked sequences covering
+133 scored rows. The command compares working file bytes with the
+recorded Git tree using [ls-tree](https://git-scm.com/docs/git-ls-tree)
+and [hash-object](https://git-scm.com/docs/git-hash-object) without filters.
+It then checks first-parent order, commitments and the exact transition
+from each masked table to the [scored rows](HISTORY.md#masked-additions).
+For instance, the revised DR3 table must preserve each of 5 tags for
+both methods and both sample definitions, giving 20 rows. Dropping the
+same row from both tables fails the check.
+
+This is read-only. If a file differs, preserve the edited checkout and
+run the check in a separate full clone with original line endings.
+The check cannot establish who saw the labels or when they saw them.
+The numerical replay below verifies the shared table structure and
+recomputes challenge responses without needing Git history.
+
+### Refit the released challenges
+
 Use a Python 3.12 environment and the pinned numerical dependencies. No local paths, archive accounts, third-party source trees or hidden random keys are required.
 
 ```sh
