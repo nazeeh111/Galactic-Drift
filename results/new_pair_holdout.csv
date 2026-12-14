@@ -1,0 +1,4 @@
+method,expected,used,rank,chi2,nominal_p,scale,formal_se,decision
+a,52,0,0,,,,,inconclusive
+b,52,0,0,,,,,inconclusive
+g,52,0,0,,,,,inconclusive

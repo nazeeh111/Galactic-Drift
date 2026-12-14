@@ -98,7 +98,9 @@ def run(freeze=False):
             rows+=r
         else:
             data=new_rows(read(TESS),method)
-            if not data:continue
+            if not data:
+                print(method,'inconclusive: no matched rows; no covariance model can be scored')
+                continue
             settings=[r for r in read(CONFIG) if r['method']==method]
             if [q['model'] for q in settings]!=list(MODELS):raise ValueError('missing forecast')
             for mode in ('observed','planned'):
@@ -117,6 +119,7 @@ def run(freeze=False):
         write(HERE/'noise_predictions.csv',predictions)
         write(CONFIG,rows)
     elif rows:write(SCORES,rows)
+    else:SCORES.write_text('errors,method,model,rank,se_increment,se_joint,stat,upper_tail,lower_tail,log_gain,scale,best_chi2\n')
     for row in rows:print(row)
 
 
