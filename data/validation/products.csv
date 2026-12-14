@@ -1,0 +1,5 @@
+kic,filename,url,bytes,sha256
+10091257,10091257.00.lc.data,https://keplerebs.villanova.edu/data/?k=10091257.00&cadence=lc&data=data,4205749,2a3b8838c35c08d4f62237e4ecf2b186f4d826c5f4d7e1bc356918a68efee233
+10091257,tic0273373712.fits,https://tessebs.villanova.edu/static/catalog/lc_data/tic0273373712.fits,3954240,4008b4bf6a8bdc23be55a28649e055cfa0b6c26b1dd3508362cfd39653ecacab
+10686876,10686876.00.lc.data,https://keplerebs.villanova.edu/data/?k=10686876.00&cadence=lc&data=data,3578603,ab63ef9519a81d158e3b95b4d5c45f185dd6dbf9eafb79e32cc822c3437d22e7
+10686876,tic0268383780.fits,https://tessebs.villanova.edu/static/catalog/lc_data/tic0268383780.fits,4196160,4f2f2c52cc620f65cd4eea11c74aab8846dd99dcd65812247206c40ef61bb0a1

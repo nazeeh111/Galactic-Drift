@@ -1,0 +1,29 @@
+[
+  {
+    "method": "a",
+    "known_means": 664,
+    "expected": 52,
+    "contrast_rank": 50,
+    "extra_se": 1464.7809134842337,
+    "old_se": 1063.313994554148,
+    "joint_se": 860.4936868678345
+  },
+  {
+    "method": "b",
+    "known_means": 664,
+    "expected": 52,
+    "contrast_rank": 50,
+    "extra_se": 1970.9338451575115,
+    "old_se": 1421.1604783020136,
+    "joint_se": 1152.741144642599
+  },
+  {
+    "method": "g",
+    "known_means": 664,
+    "expected": 52,
+    "contrast_rank": 50,
+    "extra_se": 1978.3958187617113,
+    "old_se": 1418.5500729955545,
+    "joint_se": 1152.82870571947
+  }
+]
