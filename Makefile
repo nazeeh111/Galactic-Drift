@@ -66,6 +66,13 @@ results:
 	"$(PYTHON)" src/correlated.py
 	"$(PYTHON)" src/correlated.py --pairs
 	"$(PYTHON)" src/temporal_calendar.py
+	"$(PYTHON)" src/gaia_full.py
+	"$(PYTHON)" src/dr3_validation.py score
+	"$(PYTHON)" src/pair_noise.py score
+	"$(PYTHON)" src/pair_follow.py score
+	"$(PYTHON)" src/pair_diagnostics.py
+	"$(PYTHON)" src/pair_orbit_fit.py
+	"$(PYTHON)" src/rematch_audit.py
 
 fetch:
 	"$(PYTHON)" src/catalog.py fetch $(GITHUB)
@@ -99,6 +106,7 @@ figures:
 	"$(PYTHON)" src/figures.py
 	"$(PYTHON)" src/fig_hst.py
 	"$(PYTHON)" src/fig_ffi.py
+	"$(PYTHON)" src/fig_pair.py
 paper:
 	"$(PYTHON)" src/bundle.py
 
@@ -110,6 +118,12 @@ raw-check:
 	"$(PYTHON)" src/local_losses.py --verify
 	"$(PYTHON)" -u src/forward.py replay --jobs $(JOBS)
 	"$(PYTHON)" -u src/shape_test.py replay --jobs $(JOBS)
+
+.PHONY: pair-raw rematch-raw
+pair-raw:
+	"$(PYTHON)" -u src/rebuild_pair.py
+rematch-raw:
+	"$(PYTHON)" -u src/rematch_blind.py replay --jobs $(JOBS)
 
 .PHONY: history
 history:

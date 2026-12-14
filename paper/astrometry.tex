@@ -25,9 +25,9 @@ The field column includes the Solar System subtraction.}\label{tab:pairdelays}
 \end{tabular*}
 \end{center}
 
-\paragraph{Incomplete covariance.}
-The one-to-one cross-match provides marginal parallax and
-proper-motion errors. We lack their full correlation matrices.
+\paragraph{Astrometric covariance.}
+We bound the effect of correlations and compare with Gaia DR3
+archive values \cite{gaia,lind}.
 Let $h^\mathsf{T}y$ be the fixed-weight field estimate and
 $w^\mathsf{T}=h^\mathsf{T}Q$. For each source form the three terms
 $\delta_j=w_i\sigma_j\partial(g_i+\mu_i^2d_i/A_0)/\partial z_j$ at
@@ -43,10 +43,16 @@ polygon if possible, or on a line. For independent stars and independent
 extra 0.020 mas parallax errors, quadrature gives 0.0207--0.0262 in
 field units. Allowing all correlations including cross-star terms
 gives an upper envelope of 0.1013. These local results do not bound
-systematic bias. A second calculation using 32,768 draws from the
-gridded distance densities, independent proper-motion errors and the
-independent floor gives 0.0234. The earlier 0.0271 calculation also
-perturbed a common parallax zero point.
+systematic bias. In 32,768 distance draws with the same floor,
+drawing the proper motions conditionally using the archive
+correlations gives 0.0232, versus 0.0234 for independent errors.
+The earlier 0.0271 calculation also perturbed a common zero point.
+Propagating position and motion covariances to 2036.0 gives at most
+$1.60\,\mu{\rm s}$ along the largest error axis at 1 au for the
+original 14. This excludes photocenter motion and frame errors.
+Gaia's single-lined orbit for KIC 4737302 has period
+$9.45611\pm0.00104$ d, within $0.50\sigma$ of the catalog binary
+period. That flag alone gives no evidence for an outer orbit.
 
 \paragraph{A different pair.}
 Applying the same cuts with DR3 to all 72 candidates gives 21 eligible
@@ -56,6 +62,7 @@ the shorter period and a reported pulsator and possible tertiary
 \cite{liakos}. We locked a separate design. In the first two ideal
 TESS windows, primary shifts after fitting the \kep{} line are $-1.92$
 and $-3.58$ ms. At 120 s cadence the optimistic uncertainties of the
-mean differences from prediction are 7.78 and 1.29 s. No new paired
-timings enter the results reported here.
+mean differences from prediction are 7.78 and 1.29 s. At ten years
+the field and transverse differences are $-2.480$ and $+6.007$ ms.
+Their sum has local astrometric error 0.154 ms.
 \clearpage

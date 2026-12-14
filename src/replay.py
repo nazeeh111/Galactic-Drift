@@ -39,7 +39,17 @@ def verify_paths():
                 'simulations/physical_global_response.csv','simulations/shape.sha256',
                 'simulations/shape_estimates.csv','simulations/shape_masked.csv',
                 'simulations/shape_recovery.csv','simulations/shape-seed.txt',
-                'data/exploratory/moment_dates.csv','data/verification/von_essen.csv'}
+                'data/exploratory/moment_dates.csv','data/verification/von_essen.csv',
+                'data/validation/products.csv','data/validation/forecast.json',
+                'data/validation/kepler_times.csv','data/validation/tess_times.csv',
+                'data/validation/additional_predictions.csv','data/exploratory/additional_times.csv',
+                'data/verification/gaia_five.csv','data/verification/gaia_sb1.csv',
+                'simulations/rematch_masked.csv','simulations/rematch.sha256',
+                'simulations/rematch_estimates.csv','simulations/rematch_scores.csv',
+                'simulations/rematch-seed.txt','simulations/rematch_transfer.csv'}
+    for folder in ('data','results','simulations'):
+        required.update(str(f.relative_to(ROOT)) for f in (ROOT/folder).rglob('*')
+                        if f.suffix in ('.csv','.json','.npy','.npz','.txt','.sha256') and f.is_file())
     require(required <= seen,'incomplete checksum manifest')
     print('Verified',len(seen),'frozen inputs and archived predictions',flush=True)
 
@@ -107,6 +117,9 @@ def replay(quick=False):
         import shape_test
         print('Refitting masked alternate-shape and affine cases with A, B and C',flush=True)
         shape_test.run('verify',1)
+        import rematch_blind
+        print('Replaying DR3 clock, physical, affine and companion cases on both samples',flush=True)
+        rematch_blind.main('verify',1)
     verify_paths()
     print('PASS','timing level only' if quick else 'all timing, flux and survey checks',flush=True)
 

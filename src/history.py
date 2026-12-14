@@ -19,7 +19,8 @@ BLINDS=[
     ('Survey clock','survey.sha256','survey_masked_estimates.csv','survey-seed.txt'),
     ('Recentered clock','local_clock.sha256','local_clock_estimates.csv','local-clock-seed.txt'),
     ('Physical profile','forward.sha256','forward_estimates.csv','forward-seed.txt'),
-    ('Alternate shape and affine shifts','shape.sha256','shape_estimates.csv','shape-seed.txt')]
+    ('Alternate shape and affine shifts','shape.sha256','shape_estimates.csv','shape-seed.txt'),
+    ('Revised DR3 sample','rematch.sha256','rematch_estimates.csv','rematch-seed.txt')]
 OBS=[
     ('Survey and seasons','PROTOCOL.md','data/observations/times.csv'),
     ('Matched sample','data/design/pairs.csv','data/observations/matched.csv'),
@@ -27,7 +28,11 @@ OBS=[
     ('Published timing comparison','data/design/forecast.json','data/observations/welsh_comparison.csv'),
     ('Four HST visit forecasts','data/followup/SCAN_PLAN.md','data/observations/hst_photometry.csv'),
     ('HST reduction after visit 02 development','data/followup/REDUCTION.md','data/observations/hst_differences.csv'),
-    ('TESS images of HST targets','data/followup/ffi_forecast.csv','data/observations/ffi_times.csv')]
+    ('TESS images of HST targets','data/followup/ffi_forecast.csv','data/observations/ffi_times.csv'),
+    ('DR3 pair selection','data/validation/DR3_TEST.md','data/validation/kepler_times.csv'),
+    ('DR3 TESS prediction','data/validation/forecast.json','data/validation/tess_times.csv'),
+    ('DR3 noise models','data/validation/noise_forecast.csv','data/validation/tess_times.csv'),
+    ('Additional windows','data/validation/additional_predictions.csv','data/exploratory/additional_times.csv')]
 
 
 def git(*args):
@@ -77,7 +82,7 @@ def audit():
         lines.append(f'| {label} | {link(i)} {item(p)} | {link(j)} {item(q)} | {link(k)} {item(r)} |')
     if len(keys)!=len(BLINDS)-1:raise ValueError('unexpected key reuse')
     lines+=['','The first two rows use one commitment. The moment diagnostic on the first physical cases was developed after their assignment was known. Only the alternate shape experiment had a new mask for that estimator. All original seasons used in the analysis remain spent. These are paired transfer tests on shared observations.','',
-       'The [new DR3 pair design](data/validation/DR3_TEST.md) is a separate prediction for two further targets. No measured TESS times for those two enter this release.','']
+       'The [DR3 pair](data/validation/DR3_TEST.md) supplied no matched TESS contrast under the prescribed cuts. Recentring followed that result. The [additional blocks](data/validation/ADDITIONAL.md) are unpaired and now spent. U1 and U2 interpolate between measured intervals. Only U3 is chronologically later than the training dates.','']
     return '\n'.join(lines)
 
 

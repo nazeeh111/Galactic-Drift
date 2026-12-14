@@ -17,8 +17,8 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'output'
 NAME='galactic-drift'
-TEX=('main.tex','clock.tex','outcomes.tex','astrometry.tex','covariance.tex','pairtests.tex','conclusion.tex','survey.tex','forward.tex','moment.tex','shape_results.tex','consistency.tex','forecast_audit.tex','plots.tex','sampling.tex','physical_limits.tex','calendar.tex','ffi.tex','scan_analysis.tex','scan_results.tex','references.tex')
-ART=('geometry.pdf','hst_sensitivity.pdf','timing_checks.pdf','schedule.pdf','scans.pdf','ffi.pdf')
+TEX=('main.tex','clock.tex','outcomes.tex','astrometry.tex','validation.tex','covariance.tex','pairtests.tex','conclusion.tex','survey.tex','forward.tex','moment.tex','shape_results.tex','consistency.tex','forecast_audit.tex','plots.tex','sampling.tex','physical_limits.tex','calendar.tex','ffi.tex','scan_analysis.tex','scan_results.tex','references.tex')
+ART=('geometry.pdf','hst_sensitivity.pdf','timing_checks.pdf','schedule.pdf','scans.pdf','ffi.pdf','pair.pdf')
 ARCHIVE=DEST/(NAME+'-source.tar.gz')
 PAPER=DEST/'pdf'/(NAME+'.pdf')
 

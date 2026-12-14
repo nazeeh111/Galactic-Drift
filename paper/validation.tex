@@ -1,0 +1,105 @@
+\section{A second test using the DR3 match}
+We froze the two new identities before measuring their light curves.
+The catalog ephemerides and a variability flag were already public.
+From 1,305 accepted \kep{} eclipses (52 exclusions) we obtained 56
+paired means. Together with 608 means from the six unchanged pairs,
+these conditioned a prediction for 13 common TESS intervals. We
+selected 248 dates by timestamp coverage and published the forecast
+before timing either TESS series. Of 52 expected means, 50 contrasts
+survived projection. Under the quoted errors the incremental and
+combined formal uncertainties for A were 1,465 and 860 field units.
+
+\paragraph{Loss of the entire comparison.}
+All 109 planned near events passed (52 primary, 57 secondary).
+All 139 planned far events failed the shape or depth cut. Another
+30 events lacked coverage outside the forecast. The matched test
+therefore has rank zero for A, B and exhaustive reflection (G).
+Neither the nominal tail test nor any of the five precomputed noise
+models can be scored. The result is inconclusive.
+
+\paragraph{Exploratory recovery.}
+Moving only the far search centers to the TESS catalog ephemeris
+while retaining the \kep{} reference recovered 137 planned events
+and six others. Every shared A displacement exceeded 0.246 eclipse
+widths, outside the original 0.20 cut. One G solution failed.
+The 52 restored means give conditional null $\chi^2$ of
+888,587, 213,970 and 213,247 on 50 contrasts for A, B and G.
+
+\fig{pair}{KIC 10686876 primary times from A, including additional TESS
+blocks. Each model uses an intercept set by the \kep{} median residual.
+The curves use the inner period from \cite{triples}, with and without
+the outer orbit. The observations overlap those used for that solution.}
+
+The very uncertain solution in \cite{triples} has inner period
+2.6183818 d, outer period 9,600 d, $a_{\rm AB}\sin i=757R_\odot$,
+$e=0.511$, $\omega=178.8^\circ$ and pericenter BJD 2454971.
+Using Appendix~\ref{sec:ltte} reduces the common-window primary
+median absolute residual from 814 s for the period alone to 6.59 s.
+The secondary gives 22.92 s. Removing the geometric delay at fixed
+weights changes A from 429,141 to 24,719 jointly and from 443,792 to
+12,781 by differencing. Even then the joint $\chi^2$ is 6,228 on 530
+degrees of freedom. This is a sensitivity check on overlapping data.
+\clearpage
+
+\section{Chronology and response to physical shifts}
+We withheld three additional QLP blocks at 200 s cadence, each over
+one day from the common spans, and froze 48 predictions. We measured
+46 dates. Two far primaries failed the shape or depth cut.
+These are unpaired samples, conditional on finding an eclipse
+around the chosen center. The TESS catalog itself may use related
+data. For each type and method we fitted an unweighted line and a
+quadratic in cycle to the common TESS intervals. Only U3 lies after
+all training dates. Removing later observations for U1 and U2 is a
+retrospective check.
+
+\begin{center}\small
+\captionof{table}{Median absolute errors (s) for A. The first two columns
+of errors use the \kep{} and search ephemerides. The last column repeats
+the line using only earlier dates. U1 is the near star.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Block & Type & Used & \kep{} & Search & Line & Quadratic & Earlier line\\
+\midrule
+U1 & Primary & 8/8 & 44 & 44 & 68.2 & 67.4 & 43.8\\
+U1 & Secondary & 6/6 & 68 & 68 & 50.6 & 50.8 & 50.6\\
+U2 & Primary & 8/9 & 8,482 & 845 & 14.9 & 15.9 & 61.7\\
+U2 & Secondary & 9/9 & 8,413 & 776 & 40.5 & 39.1 & 73.1\\
+U3 & Primary & 7/8 & 8,866 & 907 & 47.4 & 51.7 & 47.4\\
+U3 & Secondary & 8/8 & 8,769 & 820 & 73.7 & 79.9 & 73.7\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{A new masked assignment.}
+We repeated the cosine-profile challenge with a blank, a shared
+clock including rates and dipoles, the field plus clock, affine
+changes plus clock and a contamination test. All 7,773 accepted
+events survived. Pairing retained 7,229 events without the recovered
+TESS comparison and 7,481 with it. Each blank and clock response was
+below $10^{-6}$. The input field sign was hidden until all 20 estimates
+were committed. The thresholds were 0.10 for unit input and 0.02 at zero.
+
+\begin{center}\small
+\captionof{table}{Paired changes in field units. True shifts give $-1$
+or zero exactly in the linear timing model.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Sample & Shift & A fixed & A refit & B fixed & B refit\\
+\midrule
+Prescribed & Field & $-1.040$ & $-1.035$ & $+0.576$ & $+0.582$\\
+Recovered & Field & $-1.065$ & $-0.564$ & $+0.401$ & $+0.521$\\
+Prescribed & Affine & $-2.33$ & $-1.16$ & $-94.85$ & $-90.99$\\
+Recovered & Affine & $+1.43$ & $-27.82$ & $-35.41$ & $+13.37$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For original and perturbed data $(h,y)$ and $(h',y')$, the change is
+$h^\mathsf{T}(y'-y)+(h'-h)^\mathsf{T}y'$. For A with recovery the
+second term adds 0.501 in the field test, 0.477 from KIC 10686876.
+B already reverses sign with fixed weights. A 25 s, 40 yr sinusoid
+with a varying egress anomaly of up to 0.3\% of eclipse depth and
+opposite signs for the two minima, plus clock terms, gives spurious
+refitted changes of 1,100--8,583. These are responses to specific
+perturbations. Estimating occurrence rates requires a population model.
+\clearpage

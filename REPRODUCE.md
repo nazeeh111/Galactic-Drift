@@ -1,6 +1,6 @@
 # Reproduction guide
 
-Use a separate clone for regeneration. The release holds exactly one locked analysis plus later sensitivity checks. The original public commits establish what was known before each reveal. Recomputing the experiment today cannot recreate analyst ignorance or turn any used season back into an independent observation.
+Use a separate clone for regeneration. The release holds the original locked analysis, separate predictions for additional observations and later sensitivity checks. Git records the order of the artifacts. It cannot prove when someone accessed a public archive. Recomputing the experiment today cannot recreate analyst ignorance or turn any used season back into an independent observation.
 
 ## Offline checks
 
@@ -63,9 +63,9 @@ With the ZIP files, the following steps replay the reductions. The first also ch
 
 The [source archive](output/galactic-drift-source.tar.gz) includes all required TeX files and vector figures. Its entry point is `main.tex`. The [PDF](output/pdf/galactic-drift.pdf) is the result of compiling the unpacked archive. The source does not require network access, BibTeX, shell escape or report generation at compile time. Use an installed LaTeX distribution and run `make paper PYTHON=.venv/bin/python`. The packager whitelists the inputs, creates a deterministic source archive, reads it back in a fresh isolated directory, compiles the unpacked copy, checks the log and copies the resulting PDF to `output/pdf/`. It chooses pdfLaTeX if available and otherwise uses Tectonic. The verified build uses Tectonic 0.17.0. Use `python src/bundle.py --engine tectonic --offline` with a populated TeX cache. This passes `--only-cached`. We observed that default bundle discovery could still contact the package relay in a restricted environment. To avoid discovery, use `python src/bundle.py --resource-bundle /path/to/local/tex-resources` with an existing Tectonic resource bundle or directory. This selects the local resource path and forces cached-only operation. The path points to a TeX installation resource, separate from the paper source archive. We verified the local-directory route with the version 33 resources and the associated format cache. A TeX distribution is not redistributed with the paper. Optional figure regeneration needs ReportLab 4.4.9 and can be done with `make figures` in that environment. Figure PDFs already ship inside the source bundle.
 
-`python src/pdf_audit.py` checks the PDF text, font embedding and external link schemes with pypdf 6.21.4. The optional PDF dependencies are in [requirements-paper.txt](requirements-paper.txt). The delivered proof has 34 pages, 21 embedded font faces and 29 numbered references. The bundle check compares each member byte-for-byte with the source tree and validates the citation, figure and input references. The 27-member source archive has deterministic order, timestamps and mode bits. The build script uses UTC and defaults to the first public manuscript commit's timestamp, 1797107096, for `SOURCE_DATE_EPOCH`. Different engines, caches or a supplied epoch may change the PDF bytes. The checked Tectonic toolchain produces identical files on repeated builds.
+`python src/pdf_audit.py` checks the PDF text, font embedding and external link schemes with pypdf 6.21.4. The optional PDF dependencies are in [requirements-paper.txt](requirements-paper.txt). The delivered proof has 36 pages, 21 embedded font faces and 29 numbered references. The bundle check compares each member byte-for-byte with the source tree and validates the citation, figure and input references. The 29-member source archive has deterministic order, timestamps and mode bits. The build script uses UTC and defaults to the first public manuscript commit's timestamp, 1797107096, for `SOURCE_DATE_EPOCH`. Different engines, caches or a supplied epoch may change the PDF bytes. The checked Tectonic toolchain produces identical files on repeated builds.
 
-To inspect a new rendering, use `pdftoppm -scale-to 1080 -png output/pdf/galactic-drift.pdf work/proof/page` after creating `work/proof/`. The release was visually inspected page by page. The font and text adjustments required fresh inspection of five changed pages. The final scheduling supplement changed only page 18, which was also rechecked. The remaining page renders matched the inspected versions byte for byte.
+To inspect a new rendering, use `pdftoppm -scale-to 1080 -png output/pdf/galactic-drift.pdf work/proof/page` after creating `work/proof/`. We inspected all 36 rendered pages, including the revised astrometry, two added pages and figure 7. The final edit changed only pages 28 and 30 by pixel comparison with the preceding proof. We checked both again. The archived PDF has SHA-256 `a43eea6f02cba1c5ea5554b98d3aed11b8332f0e0595ddb1024f370680fb51c0`.
 
 The manuscript is intentionally unbranded and contains no invented authorship. Authorship, affiliation, archive acknowledgments, final scientific approval and submission metadata remain with the investigators. No manuscript was submitted to an external journal or to arXiv.
 
@@ -162,13 +162,36 @@ The [conditional comparison](results/intermission.csv) includes the covariance d
 
 ## Astrometric sensitivity
 
-`python src/astrometric_check.py` uses the published marginal errors, a separate parallax floor and an envelope over possible within-source correlations. The optional `--fetch` route requests additional Gaia covariance terms. No successful retrieval is assumed by the offline analysis. The local bounds apply to the linearized correction, conditional on the field template. They do not bound population selection or an astrometric zero point.
+`python src/astrometric_check.py` uses the published marginal errors, a separate parallax floor and an envelope over possible within-source correlations. It also uses the archived Gaia parallax and proper-motion correlations. The two runs share distance draws and the added 0.020 mas floor. The conditional draw of proper motion uses the parallax residual and full covariance. Local bounds exclude population selection and systematic bias. Use `python src/gaia_full.py` to reconstruct all 20 positive definite submatrices and the far-minus-near uncertainty table. To recheck the provider, run `python src/gaia_full.py --urls`, save the two ESA CSV responses in order to `work/esa.csv` and `work/orbit.csv`, then run `python src/gaia_full.py --ingest work/esa.csv work/orbit.csv`. The ingest rejects changed IDs, schema or prior values before writing.
 
 ## A second sample under the DR3 cuts
 
-[The supplemental protocol](data/validation/DR3_TEST.md) fixes the only new pair before opening either new star. The committed files contain a [nominal prediction](data/validation/pair_nominal.csv) and both [identifiers and URLs](data/validation/pair_geometry.csv). We have no measured times for this pair. The nominal forecast uses no new flux. The code was exercised on the previously opened pair 1 in an isolated copy. Those scores agree with the corresponding rows of [the retrospective prediction tests](results/pair_predictions.csv).
+[The supplemental protocol](data/validation/DR3_TEST.md) fixed the replacement pair before either new light curve was measured. [The history](HISTORY.md) distinguishes the sample lock, the 248-date forecast before TESS timing and the later unpaired forecast. The [five noise families](data/validation/NOISE_TEST.md) were frozen before the paired comparison. Its rank is zero, so the covariance scores have only a header. The original field decision stands. No release step can recreate a fresh holdout.
 
-To repeat the design run `python src/dr3_design.py`. For an extension in a new clone use `python src/dr3_validation.py fetch` to acquire the four missing products and `python src/dr3_validation.py prepare` to inspect the timestamps and train on Kepler. Archive checksums use the full file bytes. Publish the conditioning fits, TESS sampling forecast and contrasts in `data/validation/` before measuring TESS. Only then run `python src/dr3_validation.py reveal`. Use `python src/dr3_validation.py score` for an offline repeat once the observations exist. These are separate from the scored release. The temporal models below do not enter that prediction.
+Run these offline commands after installing the pinned numerical packages. They rewrite only derived results. Use a separate clone to check numerical differences on another platform.
+
+```sh
+python src/dr3_validation.py score
+python src/pair_noise.py score
+python src/pair_follow.py score
+python src/pair_diagnostics.py
+python src/pair_orbit_fit.py
+python src/rematch_blind.py verify
+python src/rematch_audit.py
+```
+
+For the optional direct check of the rounded orbital elements, put the arXiv v1 source at `work/triples.tar.gz` as for the original companion test and use `python src/pair_diagnostics.py --validate`. The period and projected geometric delay are evaluated at each nominal cycle. The timing comparison fixes the median intercept on Kepler. The joint sensitivity analysis subtracts the mean geometric delay of the actual members in each bin with unchanged weights. Free linear ephemerides already remove the period correction.
+
+### Rebuild from observed fluxes
+
+The [new product list](data/validation/products.csv) adds four files to `work/photometry/`. Use `python src/dr3_validation.py fetch` to request them or provide the exact listed products. For a local reduction use the following commands in the Python environment used for the other raw checks.
+
+```sh
+make pair-raw PYTHON=.venv/bin/python
+make rematch-raw PYTHON=.venv/bin/python JOBS=3
+```
+
+The first target needs only these four raw products and the included control measurements. It creates an isolated copy under `work/pair-check-*`, retains it for inspection, rebuilds Kepler timings, predictions and TESS timings in order, then checks 45 regenerated files byte for byte. Byte comparisons require the same numerical environment. It leaves the published locks untouched. A filesystem supporting local symlinks is required. The second target also needs the two original files for each of the twelve retained stars. Use `python src/photometry.py --fetch` for the original collection. The replay creates the perturbations from the released key in `work/rematch_replay/`, fits both timing methods on every event and compares the published predictions and decisions. We also verified byte equality of the masked means, profiles, exclusions, estimates and scores in a clean clone at [e100423](https://github.com/nazeeh111/Galactic-Drift/commit/e1004238e42ca49f1c09fa84ad71a7c450da23a7). The numerical tolerances in the portable replay allow small differences in linear algebra. Use `make check` for the shorter offline replay using included masked means.
 
 ## Schedule and observed-data robustness
 
